@@ -1,0 +1,131 @@
+#drc-help {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  z-index: 165;
+  font-family: var(--font-ui);
+  color: var(--ink-primary);
+  font-size: 14px;
+}
+#drc-help [hidden] { display: none !important; }
+#drc-help button, #drc-help textarea { font: inherit; }
+#drc-help button { cursor: pointer; }
+#drc-help :focus-visible { outline: 2px solid #3979a9; outline-offset: 3px; }
+#drc-help .ph-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: var(--navy-primary);
+  color: #fff;
+  box-shadow: 0 3px 12px #142f512d;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#drc-help .ph-launcher:hover { background: var(--navy-hover); }
+#drc-help .ph-launcher.ph-dragging { cursor: grabbing; }
+#drc-help .ph-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 26px;
+  height: 21px;
+  border: 2px solid currentColor;
+  border-radius: 9px 9px 9px 4px;
+}
+#drc-help .ph-icon::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -5px;
+  width: 6px;
+  height: 7px;
+  background: var(--navy-primary);
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: skewY(-32deg);
+}
+#drc-help .ph-launcher:hover .ph-icon::after { background: var(--navy-hover); }
+#drc-help .ph-icon i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: -5px 0 currentColor, 5px 0 currentColor;
+}
+#drc-help .ph-panel {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 12px 42px #1734532e, 0 2px 8px #1734530d;
+  overflow: hidden;
+  line-height: 1.5;
+}
+#drc-help .ph-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+#drc-help h2 { margin: 0; color: var(--navy-primary); font-size: 17px; font-weight: 650; }
+#drc-help .ph-context { margin: 2px 0 0; color: var(--ink-secondary); font-size: 12px; }
+#drc-help .ph-close {
+  height: 34px; width: 34px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--ink-secondary); font-size: 23px; line-height: 1;
+}
+#drc-help .ph-close:hover, #drc-help .ph-example:hover { background: var(--bg-row-hover); }
+#drc-help .ph-thread {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 15px 14px; scrollbar-width: thin;
+}
+#drc-help .ph-start p { margin: 2px 0 10px; color: var(--ink-secondary); }
+#drc-help .ph-example {
+  display: block; width: 100%; margin: 7px 0; padding: 9px 12px;
+  text-align: left; border: 1px solid var(--border-hairline); border-radius: 7px;
+  color: var(--navy-primary); background: #fff;
+}
+#drc-help .ph-bubble {
+  width: fit-content; max-width: 94%; margin: 0 0 11px; padding: 9px 12px;
+  border-radius: 9px; background: var(--bg-sidebar); line-height: 1.65;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#drc-help .ph-user { margin-left: auto; background: #e8f0f8; color: #17375b; }
+#drc-help .ph-progress { margin: 5px 1px; font-size: 13px; color: var(--ink-muted); }
+#drc-help .ph-error { color: var(--crimson-neg); }
+#drc-help .ph-retry {
+  display: block; border: 1px solid var(--border-strong); background: white;
+  border-radius: 5px; padding: 3px 10px; margin-top: 7px; color: var(--ink-secondary);
+}
+#drc-help .ph-form {
+  flex: none; display: flex; align-items: flex-end; gap: 8px;
+  padding: 10px 12px; border-top: 1px solid var(--border-hairline);
+}
+#drc-help .ph-input {
+  flex: 1; min-width: 0; min-height: 44px; height: 54px; max-height: 86px;
+  resize: none; padding: 8px 9px; border: 1px solid var(--border-strong);
+  border-radius: 6px; background: #fff; color: var(--ink-primary); line-height: 1.45;
+}
+#drc-help .ph-send {
+  flex: none; padding: 8px 13px; min-height: 38px; border: 0; border-radius: 6px;
+  background: var(--navy-primary); color: #fff;
+}
+#drc-help .ph-send:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) {
+  #drc-help .ph-input { font-size: 16px; }
+  #drc-help .ph-header { padding-block: 8px; }
+}

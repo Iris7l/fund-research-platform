@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据研究平台</title>
+  <link rel="stylesheet" href="/static/styles.css?v=5.4" />
+  <link rel="stylesheet" href="/static/platform-assistant.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar: Fixed 6 Top-Level Modules -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1 class="brand-title">数据研究平台</h1>
+      </div>
+
+      <nav class="nav-scroll">
+        <button class="nav-item active" data-view="boards">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">01</span><span>研究看板</span></div>
+          </div>
+        </button>
+        <button class="nav-item" data-view="collect">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">02</span><span>智能数据采集</span></div>
+          </div>
+        </button>
+        <button class="nav-item" data-view="studio">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">03</span><span>自建图表</span></div>
+          </div>
+        </button>
+        <button class="nav-item" data-view="query">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">04</span><span>智能问数</span></div>
+          </div>
+        </button>
+        <button class="nav-item" data-view="resources">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">05</span><span>数据资源中心</span></div>
+          </div>
+        </button>
+        <button class="nav-item" data-view="governance">
+          <div class="nav-item-main">
+            <div class="nav-item-label"><span class="nav-num">06</span><span>数据治理中心</span></div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>数据研究平台</span>
+        
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <div class="main-stage">
+      <header class="top-bar">
+        <div class="breadcrumb">
+          <span class="crumb-current" id="active-view-title">研究看板</span>
+        </div>
+        <div class="toolbar-right">
+          <span id="llm-engine-indicator" style="font-size:14px; color:var(--ink-secondary);">
+            <span class="status-dot"></span>正在连接数据服务...
+          </span>
+          <button class="btn-flat" id="btn-open-settings" type="button">模型设置</button>
+        </div>
+      </header>
+
+      <main class="stage-body">
+        <!-- =========================================================
+             01 研究看板：统一管理五大业务专题看板 + 研究人员自建看板
+             ========================================================= -->
+        <section class="view-section active" id="view-boards">
+          <div class="board-switcher-bar">
+            <div class="board-tabs">
+              <button class="board-tab-btn active" type="button" data-board="ltc">境内外中长期资金</button>
+              <button class="board-tab-btn" type="button" data-board="global-funds">全球基金市场</button>
+              <button class="board-tab-btn" type="button" data-board="cn-funds">中国基金市场</button>
+              <button class="board-tab-btn" type="button" data-board="am">全球资管机构经营</button>
+              <button class="board-tab-btn" type="button" data-board="holdings-13f">美股机构重仓</button>
+              <span class="board-divider"></span>
+              <span class="ctrl-label" style="font-size:14px;">看板：</span>
+              <select class="ctrl-select" id="custom-board-select" style="height:36px; "></select>
+            </div>
+            <div class="control-group">
+              <button class="btn-flat" id="btn-new-board" type="button">+ 新建看板</button>
+              <button class="btn-flat" id="btn-go-build-chart" type="button">图表库</button>
+            </div>
+          </div>
+
+          <!-- 专题看板 1：境内外中长期资金 -->
+          <div class="board-pane" id="board-pane-ltc">
+            <div class="control-strip board-controls-nowrap">
+              <div class="control-group">
+                <span class="ctrl-label">机构分组</span>
+                <select class="ctrl-select" id="ltc-group-filter">
+                  <option value="">代表性长钱全景</option>
+                  <option value="境外标杆养老/主权基金">境外标杆养老/主权基金</option>
+                  <option value="中国境内中长期资金支柱">中国境内三大长钱支柱</option>
+                  <option value="OECD国家养老金总体">OECD国家养老金总体</option>
+                </select>
+                <span class="ctrl-label">左图视角</span>
+                <select class="ctrl-select" id="ltc-left-mode">
+                  <option value="ALLOC">大类资产配置权重 (%)</option>
+                  <option value="SCALE">资产规模与占 GDP 比重</option>
+                </select>
+                <span class="ctrl-label">表格时间跨度</span>
+                <select class="ctrl-select" id="ltc-year-filter">
+                  <option value="LATEST">最新披露截面</option>
+                  <option value="ALL">2020–2025 历年序列</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <button class="btn-flat" id="btn-export-ltc" type="button">导出 CSV</button>
+              </div>
+            </div>
+
+            
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="ltc-chart1-title">代表性养老金与险资大类资产配置权重</span>
+                  <span class="chart-unit" id="ltc-chart1-unit">单位：%</span>
+                </div>
+                <div id="svg-ltc-alloc"></div>
+                <div class="chart-source"><span>来源：GPIF、NBIM、CalPERS、全国社保、人社部及金融监管总局年报</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title">2020–2025 境内外长钱年度投资收益率对比</span>
+                  <span class="chart-unit">单位：%</span>
+                </div>
+                <div id="svg-ltc-return"></div>
+                <div class="chart-source"><span>来源：各机构官方年度报告披露名义投资收益率</span></div>
+              </div>
+            </div>
+
+            <div class="section-bar">
+              <div class="section-heading">境内外中长期资金规模、同比增速、大类配置与收益率明细</div>
+            </div>
+            <div class="table-container" id="table-ltc-main"></div>
+            <div id="addon-charts-ltc" style="margin-top:22px;"></div>
+          </div>
+
+          <!-- 专题看板 2：全球基金市场 -->
+          <div class="board-pane" id="board-pane-global-funds" style="display:none;">
+            <div class="control-strip">
+              <div class="control-group">
+                <span class="ctrl-label">统计年度</span>
+                <select class="ctrl-select" id="gfund-year-filter">
+                  <option value="2025">2025 年末截面</option>
+                  <option value="2024">2024 年末截面</option>
+                  <option value="2023">2023 年末截面</option>
+                  <option value="TREND">2021–2025 跨年趋势</option>
+                </select>
+                <span class="ctrl-label">美国旗舰单品管理人</span>
+                <select class="ctrl-select" id="nport-mgr-filter">
+                  <option value="">全部管理人</option>
+                  <option value="Vanguard">先锋领航 (Vanguard)</option>
+                  <option value="BlackRock">贝莱德安硕 (iShares)</option>
+                  <option value="Fidelity">富达投资 (Fidelity)</option>
+                  <option value="PIMCO">品浩 (PIMCO) / 美洲基金</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <button class="btn-flat" id="btn-export-gfunds" type="button">导出 CSV</button>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="gfund-chart1-title">美欧日中四大开放式公募与 ETF 市场总规模与净流入</span>
+                  <span class="chart-unit">十亿美元</span>
+                </div>
+                <div id="svg-gfund-markets"></div>
+                <div class="chart-source"><span>来源：美国 ICI、欧洲 EFAMA、中国 AMAC、日本 JITA 官方统计</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="gfund-chart2-title">四大基金市场分资产类型规模结构对比</span>
+                  <span class="chart-unit">各市场内部占比</span>
+                </div>
+                <div id="svg-gfund-mix"></div>
+                <div class="chart-source"><span>注：美国权益占比高，中国公募固收与货币占比较高</span></div>
+              </div>
+            </div>
+
+            <div class="section-bar"><div class="section-heading">基金市场年度数据明细</div></div>
+            <div class="table-container" id="table-gfund-annual"></div>
+            <div class="section-bar">
+              <div class="section-heading">最新高频采集：美欧日官方季度与月度基金市场监控序列</div>
+            </div>
+            <div class="table-container" id="table-gfund-quarterly"></div>
+
+            <div class="section-bar">
+              <div class="section-heading">美国 SEC Form N-PORT 头部旗舰公募与 ETF 单品月度申赎监控</div>
+            </div>
+            <div class="table-container" id="table-nport"></div>
+            <div id="addon-charts-global-funds" style="margin-top:22px;"></div>
+          </div>
+
+          <!-- 专题看板 3：中国基金市场 -->
+          <div class="board-pane" id="board-pane-cn-funds" style="display:none;">
+            <div class="control-strip">
+              <div class="control-group">
+                <span class="ctrl-label">数仓聚合维度</span>
+                <select class="ctrl-select" id="cn-agg-theme-select">
+                  <option value="晨星中国公募风险等级分布">晨星中国公募风险等级分布</option>
+                  <option value="保险资管产品类别与费率结构">保险资管产品类别与费率结构</option>
+                  <option value="人社部企业年金养老金产品结构">人社部企业年金养老金产品结构</option>
+                  <option value="晨星中国公募细分策略Top10">晨星中国公募细分策略 Top 10</option>
+                  <option value="保险资管机构产品数量Top10">保险资管机构备案产品数 Top 10</option>
+                </select>
+                <span class="ctrl-label">右图切换</span>
+                <select class="ctrl-select" id="cn-right-chart-mode">
+                  <option value="ETF">中国境内 ETF 分类规模与净流入</option>
+                  <option value="HOLDER">中国公募机构 vs 个人持有占比演进</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <button class="btn-flat" id="btn-export-cnfunds" type="button">导出公募统计 CSV</button>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title">2021–2026.08 中国公募基金总规模、非货核心规模与境内 ETF 跃升</span>
+                  <span class="chart-unit">万亿元人民币</span>
+                </div>
+                <div id="svg-cn-amac-trend"></div>
+                <div class="chart-source"><span>来源：中国证券投资基金业协会（AMAC）、上海证券交易所统计年鉴</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="cn-chart2-title">中国境内上市 ETF 分类规模与年度资金净流入</span>
+                  <span class="chart-unit" id="cn-chart2-unit">万亿元</span>
+                </div>
+                <div id="svg-cn-etf-or-holder"></div>
+                <div class="chart-source"><span id="cn-chart2-source">来源：上海证券交易所《ETF行业发展报告(2026)》</span></div>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="cn-agg-chart-title">内部数仓聚合：晨星中国公募风险等级分布</span>
+                  <span class="chart-unit">只数与占比</span>
+                </div>
+                <div id="svg-cn-warehouse-agg"></div>
+                <div class="chart-source"><span>来源：内部投研数仓 MORNING_STAR / TYDW_FILESYNC 全表聚合</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span class="chart-title">中国境内公募基金各类型资产净值与 ETF 渗透率演进表</span>
+                  <span class="chart-unit">单位：万亿元人民币</span>
+                </div>
+                <div class="table-container" id="table-cn-amac" style="border-top-width:1px;"></div>
+              </div>
+            </div>
+
+            <div class="section-bar">
+              <div class="section-heading" id="cn-agg-table-heading">数仓分类结构与费率统计明细</div>
+            </div>
+            <div class="table-container" id="table-cn-agg"></div>
+
+            <details class="aux-drawer">
+              <summary>展开单只资管产品底层检索工具（5,820 只公募 / ETF / 保险资管 / 企业年金产品备查）</summary>
+              <div style="margin-top:12px;">
+                <div class="control-group" style="margin-bottom:10px;">
+                  <select class="ctrl-select" id="prod-cat-filter">
+                    <option value="">全部产品类别</option>
+                    <option value="中国公募基金(晨星分类)">中国公募基金(晨星分类)</option>
+                    <option value="香港交易所上市ETF">香港交易所上市ETF</option>
+                    <option value="保险资管产品">保险资管产品</option>
+                    <option value="企业年金养老金产品">企业年金养老金产品</option>
+                    <option value="全球公募与跨境基金(晨星)">全球公募与跨境基金(晨星)</option>
+                    <option value="全球上市ETF与基金(彭博)">全球上市ETF与基金(彭博)</option>
+                  </select>
+                  <input type="text" class="ctrl-input" id="prod-search" placeholder="输入产品名称、代码或管理人检索..." style="width:280px;" />
+                  <button class="btn-flat btn-navy" id="btn-search-prod" type="button">检索产品</button>
+                </div>
+                <div class="table-container" id="table-products"></div>
+              </div>
+            </details>
+            <div id="addon-charts-cn-funds" style="margin-top:22px;"></div>
+          </div>
+
+          <!-- 专题看板 4：全球资管机构经营 -->
+          <div class="board-pane" id="board-pane-am" style="display:none;">
+            <div class="control-strip board-controls-nowrap">
+              <div class="control-group">
+                <span class="ctrl-label">报告年度</span>
+                <select class="ctrl-select" id="am-year-select">
+                  <option value="2025">2025 财年</option>
+                  <option value="2024">2024 财年</option>
+                  <option value="2023">2023 财年</option>
+                  <option value="2022">2022 财年</option>
+                  <option value="">2020–2025 全部年度</option>
+                </select>
+                <span class="ctrl-label">同业可比组</span>
+                <select class="ctrl-select" id="am-group-select">
+                  <option value="">全部 12 家代表性机构</option>
+                  <option value="TRADITIONAL_AM">传统纯资管组 (7家)</option>
+                  <option value="ALTERNATIVE_AM">另类资管组 (BX/ARES)</option>
+                  <option value="ALTERNATIVE_INSURANCE_AM">另类+退休保险并表组 (APO/KKR)</option>
+                  <option value="CUSTODY_BANK">托管银行兼资管组 (STT)</option>
+                </select>
+                <span class="ctrl-label">机构</span>
+                <select class="ctrl-select" id="am-entity-select">
+                  <option value="">全部机构横向对比</option>
+                  <option value="BLK">贝莱德 (BLK)</option>
+                  <option value="STT">道富集团 (STT)</option>
+                  <option value="TROW">普信集团 (TROW)</option>
+                  <option value="IVZ">景顺集团 (IVZ)</option>
+                  <option value="BEN">富兰克林邓普顿 (BEN)</option>
+                  <option value="BX">黑石集团 (BX)</option>
+                  <option value="APO">阿波罗全球管理 (APO)</option>
+                  <option value="KKR">KKR集团 (KKR)</option>
+                  <option value="ARES">阿瑞斯管理 (ARES)</option>
+                  <option value="FHI">联邦爱马仕 (FHI)</option>
+                  <option value="AMG">AMG资管控股 (AMG)</option>
+                  <option value="APAM">雅迪森资管 (APAM)</option>
+                </select>
+                <span class="ctrl-label">右图指标</span>
+                <select class="ctrl-select" id="am-right-metric">
+                  <option value="ORGANIC">客户净流入与AUM增速</option>
+                  <option value="MARGIN">营业利润率与ROE</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <button class="btn-flat" id="btn-export-am" type="button">导出 CSV</button>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="am-chart1-title">全球上市资管期末总 AUM 与计费/平均 AUM</span>
+                  <span class="chart-unit">十亿美元</span>
+                </div>
+                <div id="svg-am-aum"></div>
+                <div class="chart-source"><span>来源：美国 SEC EDGAR Form 10-K 原文与 XBRL 法定年报</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="am-chart2-title">客户净资金流与 AUM 内生有机增长率对比</span>
+                  <span class="chart-unit" id="am-chart2-unit">内生增速 %</span>
+                </div>
+                <div id="svg-am-growth"></div>
+                <div class="chart-source"><span>注：AUM内生有机增速 = 当年客户净流入 ÷ 期初总AUM</span></div>
+              </div>
+            </div>
+
+            <div class="section-bar">
+              <div class="section-heading">全球上市资管机构经营与财务同业分区对比表</div>
+            </div>
+            <div class="table-container" id="table-am-panel"></div>
+            <div id="addon-charts-am" style="margin-top:22px;"></div>
+          </div>
+
+          <!-- 专题看板 5：美股机构重仓 -->
+          <div class="board-pane" id="board-pane-holdings-13f" style="display:none;">
+            <div class="control-strip board-controls-nowrap">
+              <div class="control-group">
+                <span class="ctrl-label">行业</span>
+                <select class="ctrl-select" id="h13f-sector-select">
+                  <option value="">全部行业</option>
+                  <option value="信息技术">信息技术</option>
+                  <option value="金融">金融</option>
+                  <option value="通信服务">通信服务</option>
+                  <option value="可选消费">可选消费</option>
+                  <option value="医疗保健">医疗保健</option>
+                  <option value="日常消费">日常消费</option>
+                  <option value="能源">能源</option>
+                  <option value="工业">工业</option>
+                  <option value="宽基指数ETF">宽基指数ETF</option>
+                </select>
+                <span class="ctrl-label">右图视角</span>
+                <select class="ctrl-select" id="h13f-right-mode">
+                  <option value="SECTOR">GICS行业分布</option>
+                  <option value="YOY_CHG">持股数同比增减率</option>
+                </select>
+                <span class="ctrl-label">机构</span>
+                <select class="ctrl-select" id="h13f-manager-select">
+                  <option value="">全部16家机构</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <button class="btn-flat" id="btn-export-13f" type="button">导出共识重仓 CSV</button>
+              </div>
+            </div>
+
+            
+            <div class="chart-row">
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title">海外头部机构共识重仓美股 Top 15</span>
+                  <span class="chart-unit">样本合计持仓：十亿美元</span>
+                </div>
+                <div id="svg-13f-top-stocks"></div>
+                <div class="chart-source"><span>来源：SEC Form 13F-HR（聚合先锋领航、贝莱德、道富、富达、伯克希尔等16家机构）</span></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn" type="button">放大查看</button></div>
+                <div class="chart-head">
+                  <span class="chart-title" id="h13f-chart2-title">Top 50 机构共识重仓美股 GICS 行业市值分布</span>
+                  <span class="chart-unit" id="h13f-chart2-unit">十亿美元</span>
+                </div>
+                <div id="svg-13f-sector-or-chg"></div>
+                <div class="chart-source"><span>注：13F 仅统计美股多头上市证券与 ETF 持仓市值</span></div>
+              </div>
+            </div>
+
+            <div class="section-bar">
+              <div class="section-heading">机构重仓美股明细</div>
+            </div>
+            <div class="table-container" id="table-13f-consensus"></div>
+
+            <div class="section-bar">
+              <div class="section-heading" id="h13f-drill-heading">个股—机构重仓穿透矩阵</div>
+            </div>
+            <div class="table-container" id="table-13f-drilldown"></div>
+            <div id="addon-charts-holdings-13f" style="margin-top:22px;"></div>
+          </div>
+
+          <div class="board-pane" id="board-pane-library" style="display:none;"><div class="control-strip library-toolbar"><div class="control-group search-controls"><input class="ctrl-input" id="chart-library-search" placeholder="搜索图表"/><button class="btn-flat" id="btn-chart-library-search" type="button">搜索</button></div><div class="control-group"><button class="btn-flat" id="library-create-chart" type="button">+ 新建图表</button><button class="btn-flat" type="button" data-indicator-editor>+ 新建指标</button></div></div><div id="chart-library-list" class="chart-row"></div></div>
+          <!-- 研究人员自建看板画布 -->
+          <div class="board-pane" id="board-pane-custom" style="display:none;">
+            <div class="custom-board-heading"><div id="custom-board-meta"></div>
+            <div class="board-card-tools custom-board-actions">              <button class="btn-flat" id="btn-add-existing-chart" type="button" hidden>+ 添加图表</button>
+              <button class="btn-flat" id="btn-new-indicator" type="button" hidden>+ 新建指标</button>
+              <button class="btn-flat" id="btn-rename-board" type="button" style="display:none;">重命名</button>
+              <button class="btn-flat" id="btn-delete-board" type="button" style="display:none; color:var(--crimson-neg);">删除看板</button>
+</div></div>
+
+            <div class="chart-row" id="custom-board-charts-grid"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             02 智能数据采集：3区简洁布局（任务输入 / 实时进度与行动 / 已配置源与记录）
+             ========================================================= -->
+        <section class="view-section" id="view-collect">
+          <!-- 区域一：采集任务输入 -->
+          <div class="collect-card">
+            <div class="query-input-row" style="margin-bottom:10px;">
+              <input type="text" class="ctrl-input" id="col-nl-input" style="flex:1;" placeholder="输入研究需求、网站地址或数据接口" />
+              <button class="btn-flat btn-navy" id="btn-col-nl-run" type="button">开始采集</button>
+            </div>
+            <details class="clean-note"><summary>常用数据源</summary>
+            <!-- 模式 3：已配置官方源快速更新 -->
+            <div id="cmode-pane-quick">
+              <div class="control-group">
+                <button class="btn-flat btn-navy" id="btn-col-all" type="button">同步全部已接入源</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="EFAMA_Q3_2025">欧洲 EFAMA 2025Q3</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="EFAMA_Q4_2025">欧洲 EFAMA 2025Q4</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="JITA_XLSX">日本投信协会</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="SEC_NPORT_XML">美国 SEC N-PORT</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="US_FED_SEC_10K">美联储 Z.1</button>
+                <button class="btn-flat col-quick-src" type="button" data-target="ICI_WEB">美国 ICI 访问检查</button>
+              </div>
+            </div></details>
+          </div>
+
+          <!-- 区域二：采集进度与结果操作 -->
+          <div class="collect-card" id="collect-progress-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div class="nl-conclusion-tag" id="col-res-status-tag">采集执行状态</div>
+                <div style="font-size:16px; font-weight:600; color:var(--ink-primary);" id="col-res-headline"></div>
+              </div>
+              <div class="control-group" id="col-res-actions" style="display:none;">
+                <button class="btn-flat btn-navy" id="btn-col-to-chart" type="button">创建图表</button>
+                <button class="btn-flat" id="btn-col-to-ask" type="button">智能问数</button>
+                <button class="btn-flat" id="btn-col-to-res" type="button">查看数据</button>
+              </div>
+            </div>
+
+            <div id="col-review-actions" style="display:none; margin-top:12px;"><a id="col-review-source" target="_blank" rel="noopener noreferrer">查看原始资料</a> <button class="btn-flat btn-navy" id="btn-col-approve" type="button">核对后发布</button> <button class="btn-flat" id="btn-col-reject" type="button">拒绝</button></div>
+            <details class="clean-note"><summary>执行详情</summary><div class="step-log-list" id="col-step-logs"></div></details>
+
+            <details class="clean-note" id="col-detail-drawer" style="margin-top:10px;">
+              <summary>数据预览</summary>
+              <div class="note-body" style="padding:10px 0 0; border:none; background:transparent;">
+                <div class="table-container" id="col-sample-preview"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 区域三：已配置采集源与任务记录 -->
+          <div class="sub-tab-bar">
+            <button class="sub-tab-btn" type="button" data-chist="sources" hidden>已配置采集源</button>
+            <button class="sub-tab-btn active" type="button" data-chist="runs">采集任务记录</button>
+            <button class="sub-tab-btn" type="button" data-chist="schedules" hidden>定时更新计划</button>
+          </div>
+          <div id="chist-pane-sources" style="display:none;">
+            <div class="table-container" id="col-sources-table"></div>
+          </div>
+          <div id="chist-pane-runs">
+            <div class="table-container" id="col-runs-table"></div>
+          </div>
+          <div id="chist-pane-schedules" style="display:none;">
+            <div class="table-container" id="col-schedules-table"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             03 自建图表：复用 investment-platform ECharts Studio 无溢出双栏构建器
+             ========================================================= -->
+        <section class="view-section" id="view-studio">
+          <!-- AI 辅助配图栏（可选，不强制） -->
+          <div class="collect-card" style="padding:13px 18px; margin-bottom:18px;">
+            <div class="query-input-row" style="margin-bottom:0;">
+              <span class="ctrl-label" style="font-weight:600; color:var(--navy-primary);">智能配图</span>
+              <input type="text" class="ctrl-input" id="bi-ai-prompt" style="flex:1;"
+                     placeholder="可选：一句话描述想制作的图表（如：对比2025年全球上市资管机构期末总AUM与计费AUM），自动匹配字段..." />
+              <button class="btn-flat" id="btn-bi-ai-rec" type="button">生成图表</button>
+              <button class="btn-flat" id="btn-bi-reset" type="button">新建空白图表</button><button class="btn-flat" type="button" data-indicator-editor>+ 新建指标</button>
+            </div>
+            <div id="bi-ai-progress" role="status" aria-live="polite" style="font-size:13px;color:var(--ink-secondary);margin-top:8px;display:none;"></div>
+          </div>
+
+          <div class="studio-layout">
+            <!-- 左侧配置区 -->
+            <div class="studio-controls">
+              <label>
+                <span>图表标题</span>
+                <input type="text" id="bi-title" placeholder="输入图表标题（留空按指标自动生成）" />
+              </label>
+
+              <div class="studio-pair">
+                <label>
+                  <span>数据集</span>
+                  <select id="bi-dataset"></select>
+                </label>
+                <label>
+                  <span>图表类型</span>
+                  <select id="bi-kind">
+                    <option value="bar">柱状图</option>
+                    <option value="horizontal">横向条形图</option>
+                    <option value="line">折线图</option>
+                    <option value="area">面积图</option>
+                    <option value="stack">堆叠柱状图</option>
+                    <option value="combo">双轴/柱线组合图</option>
+                    <option value="pie">环形占比图</option>
+                    <option value="table">统计数据表</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="studio-pair">
+                <label>
+                  <span>横轴</span>
+                  <select id="bi-x"></select>
+                </label>
+                <label>
+                  <span>分组</span>
+                  <select id="bi-group"></select>
+                </label>
+              </div>
+
+              <div class="studio-pair">
+                <label>
+                  <span>聚合方式</span>
+                  <select id="bi-agg">
+                    <option value="sum">求和</option>
+                    <option value="avg">平均值</option>
+                    <option value="max">最大值</option>
+                    <option value="min">最小值</option>
+                    <option value="count">计数</option>
+                  </select>
+                </label>
+                <label>
+                  <span>排序与展示上限</span>
+                  <div style="display:grid; grid-template-columns: 1fr 78px; gap:6px;">
+                    <select id="bi-sort">
+                      <option value="desc">按指标降序</option>
+                      <option value="asc">按时间/升序</option>
+                    </select>
+                    <input type="number" id="bi-topn" value="15" min="3" max="60" title="最多显示分类数" />
+                  </div>
+                </label>
+              </div>
+
+              <div class="studio-series-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:14px; font-weight:600; color:var(--ink-secondary);">指标</span>
+                  <button class="btn-flat" id="btn-bi-add-series" type="button" style="height:28px; padding:0 10px; font-size:13px;">+ 添加指标系列</button>
+                </div>
+                <div id="bi-series-list" style="display:grid; gap:8px;"></div>
+              </div>
+
+              <div class="studio-filter-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:14px; font-weight:600; color:var(--ink-secondary);">数据筛选条件</span>
+                  <button class="btn-flat" id="btn-bi-add-filter" type="button" style="height:28px; padding:0 10px; font-size:13px;">+ 添加筛选</button>
+                </div>
+                <div id="bi-filter-list" style="display:grid; gap:6px;"></div>
+                <datalist id="bi-value-datalist"></datalist>
+              </div>
+
+              <div style="border-top:1px solid var(--border-hairline); padding-top:12px; display:grid; gap:10px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn-flat" id="btn-bi-preview" type="button">刷新预览</button>
+                  <button class="btn-flat btn-navy" id="btn-bi-save" type="button">保存图表</button>
+                </div>
+                <div id="bi-status-msg" style="font-size:13px; color:var(--ink-secondary);"></div>
+              </div>
+            </div>
+
+            <!-- 右侧实时 ECharts 预览与数据明细 -->
+            <div class="studio-preview chart-box"><div class="chart-zoom-actions"><button class="btn-flat chart-zoom-btn">放大查看</button></div>
+              <div class="chart-head">
+                <span class="chart-title" id="bi-preview-title">图表预览</span>
+              </div>
+              <div id="bi-echart-canvas" class="echart-host"></div>
+              <div class="section-bar" style="margin:16px 0 8px;">
+                <div class="section-heading" style="font-size:15.5px;">图表聚合结果明细</div>
+                <button class="btn-flat" id="btn-bi-export-csv" type="button" style="height:32px; font-size:13.5px;">导出 CSV</button>
+              </div>
+              <div class="table-container" id="bi-preview-table" style="max-height:240px; overflow-y:auto;"></div>
+            </div>
+          </div>
+
+
+        </section>
+
+        <!-- =========================================================
+             04 智能问数：统一查询全部已发布研究数据及新增数据集
+             ========================================================= -->
+        <section class="view-section" id="view-query">
+          <div class="control-strip">
+            <div class="control-group">
+              <span class="ctrl-label">查询方式</span>
+              <select class="ctrl-select" id="query-type-select">
+                <option value="nl">自然语言智能问数</option>
+                <option value="sql">只读 SQL 直接查询</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <button class="btn-flat" id="btn-copy-md-report" type="button">复制结论与表格</button>
+              <button class="btn-flat" id="btn-dl-query-csv" type="button">导出结果 CSV</button>
+            </div>
+          </div>
+
+          <div id="nl-input-bar">
+            <div class="query-input-row">
+              <input type="text" class="ctrl-input" id="nl-question-input" style="flex:1;"
+                     value="哪家机构持有英伟达（NVDA）市值最高？前五大重仓机构分别持仓多少亿美元？"
+                     placeholder="直接提问全球或中国基金市场、中长期资金、机构重仓、资管经营或最新采集入库的数据..." />
+              <button class="btn-flat btn-navy" id="btn-exec-nl" type="button">查询</button>
+            </div>
+            <div class="quick-chip-row">
+              <span class="ctrl-label" style="font-size:14px;">随手试问：</span>
+              <button class="quick-chip" type="button" data-q="哪家机构持有英伟达（NVDA）市值最高？前五大重仓机构分别持仓多少亿美元？">谁买英伟达最多</button>
+              <button class="quick-chip" type="button" data-q="海外代表性机构共识重仓排名前十的美股有哪些？各自合计持仓市值与持有机构家数是多少？">13F机构十大共识重仓股</button>
+              <button class="quick-chip" type="button" data-q="2025年第三季度，欧洲UCITS和AIF两类基金的净销售额分别是多少，哪一类贡献更大？">2025Q3欧洲UCITS与AIF净销售额</button>
+              <button class="quick-chip" type="button" data-q="2021年至2026年8月中国境内公募基金总规模、非货规模与境内上市ETF规模增长了多少？">中国公募与ETF破6万亿趋势</button>
+              <button class="quick-chip" type="button" data-q="对比2025年全球上市资管机构的客户净流入与AUM内生有机增长率排名">全球资管净流入与内生增速</button>
+            </div>
+          </div>
+
+          <div id="raw-sql-bar" style="display:none; margin-bottom:14px;">
+            <textarea class="sql-editor" id="raw-sql-textarea" rows="4">SELECT rank_no, ticker, stock_name_cn, gics_sector, holder_count, total_value_bn, top_holder_name FROM sec_13f_stock_consensus ORDER BY rank_no LIMIT 15;</textarea>
+            <div style="margin-top:8px;">
+              <button class="btn-flat btn-navy" id="btn-exec-sql" type="button">执行只读 SQL</button>
+            </div>
+          </div>
+
+          <div id="query-output-container"></div>
+        </section>
+
+        <!-- =========================================================
+             05 数据资源中心：数据资源总览与目录 / 指标字典 / 数据库与接口
+             ========================================================= -->
+        <section class="view-section" id="view-resources">
+          <div class="sub-tab-bar">
+            <button class="sub-tab-btn active" type="button" data-rtab="catalog">数据资源</button>
+            <button class="sub-tab-btn" type="button" data-rtab="dict">指标字典</button>
+            <button class="sub-tab-btn" type="button" data-rtab="db">数据库与接口</button>
+          </div>
+
+          <!-- Tab 1: 数据资源总览、数据集目录与数据源台账 -->
+          <div id="rtab-pane-catalog">
+            <div class="kpi-strip" id="res-summary-kpis"></div>
+
+            <div class="section-bar">
+              <div class="section-heading">数据集</div>
+              <div class="control-group search-controls"><input type="text" class="ctrl-input" id="res-ds-search" placeholder="搜索数据集名称或字段..." style="width:260px;" /><button class="btn-flat" id="btn-res-ds-search" type="button">搜索</button></div>
+            </div>
+            <div class="table-container" id="res-datasets-table"></div>
+
+            <div id="res-sample-box" style="display:none; margin-top:16px;">
+              <div class="section-bar">
+                <div class="section-heading" id="res-sample-title">数据集样本预览</div>
+                <button class="btn-flat" type="button" onclick="document.getElementById('res-sample-box').style.display='none'">收起预览</button>
+              </div>
+              <div class="table-container" id="res-sample-table"></div>
+            </div>
+
+            <div class="section-bar" style="margin-top:28px;">
+              <div class="section-heading">数据来源</div>
+              <select class="ctrl-select" id="res-src-status-filter">
+                <option value="">全部接入状态</option>
+                <option value="CONNECTED">已接入</option>
+                <option value="PENDING_AUTH">待授权</option>
+                <option value="CATALOGED_ONLY">仅盘点</option>
+                <option value="RESTRICTED_CDN">访问受限</option>
+              </select>
+            </div>
+            <div class="table-container" id="res-sources-table"></div>
+          </div>
+
+          <!-- Tab 2: 统一标准指标字典 -->
+          <div id="rtab-pane-dict" style="display:none;">
+            <div class="control-strip">
+              <div class="control-group">
+                <span class="ctrl-label">搜索指标</span>
+                <input type="text" class="ctrl-input" id="dict-search-input" placeholder="输入指标中文名、英文编码或定义关键词..." style="width:320px;" />
+              </div>
+            </div>
+            <div class="table-container" id="table-metric-dict"></div>
+          </div>
+
+          <!-- Tab 3: 数据库物理表、282张内部数仓表与只读接口 -->
+          <div id="rtab-pane-db" style="display:none;">
+            <div class="section-bar" style="margin-top:0;">
+              <div class="section-heading">外部 Agent 取数接口</div>
+            </div>
+            <p style="margin:0 0 14px;color:var(--ink-secondary);font-size:14px;">外部 Agent 可先识别数据库结构，再直接查询研究数据，无需通过平台页面手动取数。</p>
+            <div class="schema-grid" id="agent-data-interfaces" style="margin-bottom:26px;">
+              <div class="schema-card">
+                <strong style="font-size:16px;"><code>GET /api/schema</code></strong>
+                <p style="margin:10px 0;color:var(--ink-secondary);font-size:14px;">获取数据表名称、字段、类型、记录数及可用的指标单位，帮助 Agent 自动发现数据。</p>
+                <a href="/api/schema" target="_blank" rel="noopener" style="color:var(--navy-primary);">查看 Schema JSON</a>
+              </div>
+              <div class="schema-card">
+                <strong style="font-size:16px;"><code>POST /api/sql</code></strong>
+                <p style="margin:10px 0;color:var(--ink-secondary);font-size:14px;">执行只读 SQL，返回结构化查询结果，每次最多返回 500 行，不修改原始数据。</p>
+                <a href="/docs#/default/run_readonly_sql_api_sql_post" target="_blank" rel="noopener" style="color:var(--navy-primary);">打开 API 文档并测试接口</a>
+              </div>
+            </div>
+            <div class="section-bar">
+              <div class="section-heading">数据表与视图</div>
+            </div>
+            <div class="schema-grid" id="res-db-tables-grid" style="margin-bottom:26px;"></div>
+
+            <div class="section-bar">
+              <div class="section-heading">数仓目录</div>
+            </div>
+            <div class="control-strip">
+              <div class="control-group">
+                <select class="ctrl-select" id="dw-vendor-filter">
+                  <option value="">全部数仓来源</option>
+                  <option value="晨星">晨星 (MORNING_STAR)</option>
+                  <option value="彭博">彭博 (BBG_DL)</option>
+                  <option value="Wind">万得 (TYDW_FILESYNC)</option>
+                </select>
+                <select class="ctrl-select" id="dw-domain-filter">
+                  <option value="">全部业务域</option>
+                </select>
+                <input type="text" class="ctrl-input" id="dw-search-input" placeholder="搜索表名、中文注释或英文字段名..." style="width:280px;" />
+              </div>
+              <span id="dw-count-label" style="font-size:14px; color:var(--ink-muted);"></span>
+            </div>
+            <div class="split-explorer" style="margin-bottom:24px;">
+              <div class="scroll-pane" id="dw-table-list"></div>
+              <div class="scroll-pane" id="dw-table-detail" style="padding:14px 18px;">
+                <div style="color:var(--ink-muted);">点击左侧任一物理表查看字段定义与样本记录。</div>
+              </div>
+            </div>
+
+            <details style="margin:24px 0;">
+              <summary style="cursor:pointer;font-weight:600;margin-bottom:12px;">其他平台接口</summary>
+            <div class="table-container">
+              <table class="fin-table">
+                <thead><tr><th>HTTP 方法与路径</th><th>接口用途</th><th>返回内容说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>GET /api/resources/overview</code></td><td>统一数据资源与指标目录</td><td>数据源状态、已发布数据集（含动态新增表）、标准指标字典与表结构</td></tr>
+                  <tr><td><code>GET /api/bi/datasets</code></td><td>图表与看板动态数据集元数据</td><td>全部可绘图数据集、维度字段、数值指标、单位及已保存图表</td></tr>
+                  <tr><td><code>POST /api/bi/preview</code></td><td>多维聚合查询接口</td><td>按数据集、横轴、分组、多指标与筛选条件返回标准化聚合序列</td></tr>
+                  <tr><td><code>POST /api/ask</code></td><td>统一自然语言问数接口</td><td>返回自然语言结论、结构化数据行、数据来源、统计口径与审计提示</td></tr>
+                  <tr><td><code>POST /api/collection/url</code></td><td>外部公开源采集入库接口</td><td>自动解析 CSV/JSON/XLSX/HTML/PDF，创建动态表并同步全平台元数据</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             06 数据治理中心：字段映射与口径管理 / 质量检查与异常处理 / 入库与溯源记录
+             ========================================================= -->
+        <section class="view-section" id="view-governance">
+          <div role="status" aria-live="polite" id="gov-review-feedback"></div>
+          <div class="sub-tab-bar">
+            <button class="sub-tab-btn" type="button" data-gtab="map">字段与口径</button>
+            <button class="sub-tab-btn active" type="button" data-gtab="dq">待处理事项</button>
+            <button class="sub-tab-btn" type="button" data-gtab="trace">入库与溯源记录</button>
+          </div>
+
+          <!-- Tab 1: 字段映射与口径管理 -->
+          <div id="gtab-pane-map" style="display:none;">
+            <div class="collect-card">
+              <div style="font-size:15.5px; font-weight:700; color:var(--navy-primary); margin-bottom:10px;">智能字段映射</div>
+              <div class="control-group">
+                <input type="text" class="ctrl-input" id="ai-map-src"  placeholder="外部数据源名称" style="width:200px;" />
+                <input type="text" class="ctrl-input" id="ai-map-field"  placeholder="原始字段名" style="width:210px;" />
+                <input type="text" class="ctrl-input" id="ai-map-sample"  placeholder="样本值" style="width:150px;" />
+                <button class="btn-flat btn-navy" id="btn-ai-map-suggest" type="button">识别字段</button>
+              </div>
+              <div id="ai-map-suggest-out" style="margin-top:10px; display:none;"></div>
+            </div>
+
+            <div class="section-bar">
+              <div class="section-heading">字段与口径</div>
+            </div>
+            <div class="table-container" id="gov-mappings-table"></div>
+          </div>
+
+          <!-- Tab 2: 质量检查与异常处理 -->
+          <div id="gtab-pane-dq">
+            <div class="section-bar" style="margin-top:0;">
+              <div class="section-heading">待审核数据</div>
+            </div>
+            <div class="table-container" id="gov-quarantine-table"></div><div class="table-container" id="gov-pending-collections"></div>
+
+            <div class="section-bar">
+              <div class="section-heading">数据异常</div>
+            </div>
+            <div class="table-container" id="gov-dq-table"></div>
+          </div>
+
+          <!-- Tab 3: 入库与溯源记录 -->
+          <div id="gtab-pane-trace" style="display:none;">
+            <div class="section-bar" style="margin-top:0;">
+              <div class="section-heading">数据修订</div>
+            </div>
+            <div class="table-container" id="gov-revisions-table"></div>
+
+            <div class="section-bar">
+              <div class="section-heading">数据来源</div>
+              <div class="control-group">
+                <select class="ctrl-select" id="gov-doc-select" style="min-width:260px;"></select>
+                <select class="ctrl-select" id="gov-doc-page-select"></select>
+                <button class="btn-flat" id="btn-gov-reextract" type="button">实时重抽验证</button>
+              </div>
+            </div>
+            <div id="gov-reextract-box" class="nl-conclusion-card" style="display:none;"></div>
+            <div class="side-by-side-grid" style="margin-bottom:24px;">
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span class="chart-title">原始资料</span>
+                </div>
+                <div id="gov-doc-meta-bar" style="font-size:13px; color:var(--ink-secondary); margin-bottom:8px;"></div>
+                <div class="raw-doc-viewer" id="gov-raw-doc-pane"></div>
+              </div>
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span class="chart-title">入库记录</span>
+                </div>
+                <div class="table-container" id="gov-doc-obs-table" style="max-height:460px; overflow-y:auto;"></div>
+              </div>
+            </div>
+
+
+            <div class="table-container" id="gov-spot-table" hidden></div>
+
+            <div class="section-bar">
+              <div class="section-heading">入库历史</div>
+            </div>
+            <div class="table-container" id="gov-runs-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Floating Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+
+  <!-- Chart Zoom Modal -->
+  <div class="modal-mask" id="chart-zoom-modal">
+    <div class="modal-panel chart-zoom-panel">
+      <div class="chart-zoom-header">
+        <strong id="chart-zoom-title">图表放大查看</strong>
+        <span class="chart-unit" id="chart-zoom-unit"></span>
+        <button class="btn-flat" id="chart-zoom-close" type="button">关闭</button>
+      </div>
+      <div class="chart-zoom-body" id="chart-zoom-body"></div>
+      <div class="chart-source" id="chart-zoom-source"></div>
+    </div>
+  </div>
+
+  <!-- LLM Runtime Settings Modal -->
+  <div class="modal-mask" id="settings-modal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <strong style="font-size:17px;">大模型服务连接设置</strong>
+        <button class="btn-flat" id="btn-close-settings" type="button">关闭</button>
+      </div>
+      <div class="field-line"><label>模型服务</label><div>易方达 EFundGPT</div></div>
+      <div class="field-line"><label>模型名称</label>
+        <input type="text" class="ctrl-input" id="set-openai-model" list="efund-models" /><datalist id="efund-models"><option value="EFundGPT-air"></option><option value="EFundGPT-pro"></option><option value="EFundGPT-max"></option><option value="EFundGPT-thinking-max"></option><option value="glm-5.1"></option><option value="qwen3.5-plus"></option><option value="qwen3.6-plus"></option><option value="qwen3-vl-plus"></option><option value="deepseek-v4-flash"></option><option value="deepseek-v4-pro"></option><option value="Doubao-Seed-2.0-pro"></option><option value="Doubao-Seed-2.0-Code"></option><option value="Doubao-Seed-2.0-lite"></option><option value="Doubao-Seed-2.0-mini"></option><option value="kimi-k2.5"></option><option value="kimi-k2.6"></option><option value="mimo-v2-omni"></option><option value="mimo-v2.5"></option></datalist>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button class="btn-flat btn-navy" id="btn-save-llm-cfg" type="button">保存配置</button>
+        <button class="btn-flat" id="btn-ping-llm" type="button">测试连通性</button>
+      </div>
+      <div id="settings-msg" style="margin-top:10px; font-size:14px; color:var(--ink-secondary);"></div>
+    </div>
+  </div>
+
+  <script src="/static/echarts.min.js?v=5.4.3"></script>
+  <script src="/static/app.js?v=5.6"></script>
+  <script src="/static/platform-assistant.js" defer></script>
+</body>
+</html>
