@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>false</returnCopyFlag>
+        <overrideInternetFlag>true</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0000914208</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2022</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2022</reportCalendarOrQuarter>
+      <filingManager>
+        <name>Invesco Ltd.</name>
+        <address>
+          <ns1:street1>1555 Peachtree Street NE</ns1:street1>
+          <ns1:street2>Suite 1800</ns1:street2>
+          <ns1:city>Atlanta</ns1:city>
+          <ns1:stateOrCountry>GA</ns1:stateOrCountry>
+          <ns1:zipCode>30309</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-11246</form13FFileNumber>
+      <crdNumber>000000000</crdNumber>
+      <provideInfoForInstruction5>N</provideInfoForInstruction5>
+    </coverPage>
+    <signatureBlock>
+      <name>Robert R. Leveille</name>
+      <title>Global Head of Compliance</title>
+      <phone>404-439-4979</phone>
+      <signature>Robert R. Leveille, Global Head of Compliance</signature>
+      <city>Atlanta</city>
+      <stateOrCountry>GA</stateOrCountry>
+      <signatureDate>01-27-2023</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>13</otherIncludedManagersCount>
+      <tableEntryTotal>22543</tableEntryTotal>
+      <tableValueTotal>341419125921</tableValueTotal>
+      <isConfidentialOmitted>false</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-00255</form13FFileNumber>
+            <crdNumber>000105360</crdNumber>
+            <name>Invesco Advisers, Inc.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-06137</form13FFileNumber>
+            <crdNumber>000126572</crdNumber>
+            <name>Invesco Canada Ltd.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>3</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-12270</form13FFileNumber>
+            <name>Invesco Trust Company</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>4</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-20392</form13FFileNumber>
+            <crdNumber>000109923</crdNumber>
+            <name>Invesco Hong Kong Limited</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>5</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-20393</form13FFileNumber>
+            <crdNumber>000143238</crdNumber>
+            <name>Invesco Asset Management Deutschland GmbH</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>6</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-05683</form13FFileNumber>
+            <crdNumber>000109985</crdNumber>
+            <name>Invesco Asset Management Limited</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>9</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-20391</form13FFileNumber>
+            <name>Invesco Management S.A.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>10</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-22513</form13FFileNumber>
+            <name>Invesco Taiwan Ltd</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>11</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-20389</form13FFileNumber>
+            <crdNumber>000107155</crdNumber>
+            <name>Invesco Asset Management (Japan) Limited</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>13</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-20390</form13FFileNumber>
+            <crdNumber>000145813</crdNumber>
+            <name>Invesco Australia Ltd</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>14</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-11365</form13FFileNumber>
+            <crdNumber>000104885</crdNumber>
+            <name>Invesco Investment Advisers LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>15</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-11936</form13FFileNumber>
+            <crdNumber>000125601</crdNumber>
+            <name>Invesco Capital Management LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>16</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>028-22512</form13FFileNumber>
+            <name>Invesco Asset Management Singapore Ltd.</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

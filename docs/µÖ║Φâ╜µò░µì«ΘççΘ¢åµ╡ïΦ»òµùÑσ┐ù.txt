@@ -1,0 +1,23 @@
+test_01_blank_fund_code (test_collection_unified.UnifiedCollectionTests.test_01_blank_fund_code) ... ok
+test_02_business_404 (test_collection_unified.UnifiedCollectionTests.test_02_business_404) ... ok
+test_03_empty_and_http_error (test_collection_unified.UnifiedCollectionTests.test_03_empty_and_http_error) ... ok
+test_04_nested_and_control (test_collection_unified.UnifiedCollectionTests.test_04_nested_and_control) ... ok
+test_05_increment_chart_query (test_collection_unified.UnifiedCollectionTests.test_05_increment_chart_query) ... ok
+test_06_review_isolation (test_collection_unified.UnifiedCollectionTests.test_06_review_isolation) ... ok
+test_07_reject_candidate (test_collection_unified.UnifiedCollectionTests.test_07_reject_candidate) ... ok
+test_08_pagination (test_collection_unified.UnifiedCollectionTests.test_08_pagination) ... ok
+test_09_unresolved_pagination (test_collection_unified.UnifiedCollectionTests.test_09_unresolved_pagination) ... ok
+test_10_nl_search_and_discovery (test_collection_unified.UnifiedCollectionTests.test_10_nl_search_and_discovery) ... ok
+test_11_website_discovery (test_collection_unified.UnifiedCollectionTests.test_11_website_discovery) ... ok
+test_12_schema_change_no_data_loss (test_collection_unified.UnifiedCollectionTests.test_12_schema_change_no_data_loss) ... ok
+test_13_evidence (test_collection_unified.UnifiedCollectionTests.test_13_evidence) ... ok
+test_14_historical_archive (test_collection_unified.UnifiedCollectionTests.test_14_historical_archive) ... ok
+test_15_relative_pagination (test_collection_unified.UnifiedCollectionTests.test_15_relative_pagination) ... ok
+test_16_conflicting_revision_preserves_old (test_collection_unified.UnifiedCollectionTests.test_16_conflicting_revision_preserves_old) ... ok
+test_17_resume_pending (test_collection_unified.UnifiedCollectionTests.test_17_resume_pending) ... ok
+test_18_chart_board (test_collection_unified.UnifiedCollectionTests.test_18_chart_board) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.443s
+
+OK

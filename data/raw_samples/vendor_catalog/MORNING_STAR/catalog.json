@@ -1,0 +1,17 @@
+{
+  "source_id": "MORNING_STAR",
+  "source_name": "晨星全球基金与资管资金流数据库 (Morningstar Direct)",
+  "access_status": "PENDING_AUTH",
+  "access_method": "Morningstar Direct 桌面端导出 / Morningstar Direct Web Services Python SDK / 企业 Data Feed",
+  "license_and_ai_constraints": "禁止将晨星专有星级评价、分类体系与底层产品资金流批量缓存在非授权公共库，禁止向公有云外部 LLM 发送未脱敏底层明细；报告引用需加注『数据来源：Morningstar Direct』版权声明",
+  "coverage_scope": "全球开放式共同基金、ETF、货币市场基金的产品级月度 AUM、有机净资金流(Organic Growth / Net Flows)、费率(Expense Ratio)及晨星星级评级",
+  "sample_checked": "2026-12-05",
+  "sample_type": "随项目提供的原始工作簿已保存样本行",
+  "workbook": "表样例5000_01.xlsx",
+  "source_table": "CHINA_MS_FUND_RISK",
+  "schema": "MORNING_STAR",
+  "source_locator": "dw_raw_table_catalog.preview_json",
+  "sample_availability": "项目已有样本；实时商业接口授权以目录状态为准",
+  "sample_rows": 3,
+  "sample_sha256": "828575d3abc5ba653da26a2f0851807e70225ec7185a5b82b154ca39610ef768"
+}

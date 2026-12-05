@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>false</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0000080255</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2023</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2023</reportCalendarOrQuarter>
+      <filingManager>
+        <name>PRICE T ROWE ASSOCIATES INC /MD/</name>
+        <address>
+          <com:street1>P.O. BOX 89000</com:street1>
+          <com:city>BALTIMORE</com:city>
+          <com:stateOrCountry>MD</com:stateOrCountry>
+          <com:zipCode>21289</com:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F COMBINATION REPORT</reportType>
+      <form13FFileNumber>028-00115</form13FFileNumber>
+      <otherManagersInfo>
+        <otherManager>
+          <cik>0001897612</cik>
+          <form13FFileNumber>028-22690</form13FFileNumber>
+          <name>T. Rowe Price Investment Management, Inc.</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001164688</cik>
+          <form13FFileNumber>028-12211</form13FFileNumber>
+          <name>OAK HILL ADVISORS LP</name>
+        </otherManager>
+      </otherManagersInfo>
+      <provideInfoForInstruction5>N</provideInfoForInstruction5>
+    </coverPage>
+    <signatureBlock>
+      <name>Armando Capasso</name>
+      <title>Vice President</title>
+      <phone>410-577-4307</phone>
+      <signature>Armando Capasso</signature>
+      <city>BALTIMORE</city>
+      <stateOrCountry>MD</stateOrCountry>
+      <signatureDate>02-14-2024</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>5</otherIncludedManagersCount>
+      <tableEntryTotal>4377</tableEntryTotal>
+      <tableValueTotal>744071651</tableValueTotal>
+      <isConfidentialOmitted>false</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <name>T. Rowe Price International Ltd</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <name>T. Rowe Price Hong Kong Limited</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>3</sequenceNumber>
+          <otherManager>
+            <name>T. Rowe Price Japan, Inc.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>4</sequenceNumber>
+          <otherManager>
+            <name>T. Rowe Price Australia Limited</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>5</sequenceNumber>
+          <otherManager>
+            <name>T. Rowe Price Singapore Private Ltd.</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

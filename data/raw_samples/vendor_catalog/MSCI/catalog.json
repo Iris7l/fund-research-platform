@@ -1,0 +1,15 @@
+{
+  "source_id": "MSCI",
+  "source_name": "MSCI 全球指数、风险因子与 ESG 研究数据库",
+  "access_status": "CATALOGED_ONLY",
+  "access_method": "MSCI BarraOne / ESG Manager Web 平台 / SFTP 数据包与 REST API",
+  "license_and_ai_constraints": "指数点位与成分股权重外发报告受指数商标及衍生品授权严格限制；ESG 评级文本与打分不可用于外部模型微调训练",
+  "coverage_scope": "ACWI/World/EM 全球权益基准指数表现、Barra 多因子风险暴露、全球资管机构及底层持仓 ESG 评级与碳排放强度指标",
+  "sample_checked": "2026-12-05",
+  "sample_type": "公开指数资料",
+  "official_url": "https://www.msci.com/indexes/index/990100/msci-world-index",
+  "locator": "Index profile / Composition",
+  "licensed_data_sample": false,
+  "sample_rows": 1,
+  "sample_sha256": "1ac611f36654980d07727c268d722137feea3d2c7981e2ea359173c4beb5a2ac"
+}

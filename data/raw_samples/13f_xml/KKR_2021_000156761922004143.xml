@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>true</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001399770</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2021</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2021</reportCalendarOrQuarter>
+      <filingManager>
+        <name>Kohlberg Kravis Roberts &amp; Co. L.P.</name>
+        <address>
+          <com:street1>30 HUDSON YARDS</com:street1>
+          <com:city>NEW YORK</com:city>
+          <com:stateOrCountry>NY</com:stateOrCountry>
+          <com:zipCode>10001</com:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-12880</form13FFileNumber>
+      <provideInfoForInstruction5>Y</provideInfoForInstruction5>
+      <additionalInformation>As of December 31, 2021, Kohlberg Kravis Roberts &amp; Co. L.P. was deemed to have investment discretion over 37,440,913 shares of Fiserv, Inc. common stock held by New Omaha Holdings L.P., of which approximately 44% and 13% are allocable to KKR 2006 Fund L.P. and a subsidiary of KKR &amp; Co. Inc., respectively, as limited partners of New Omaha Holdings L.P.</additionalInformation>
+    </coverPage>
+    <signatureBlock>
+      <name>Lew Breckenridge</name>
+      <title>Managing Director</title>
+      <phone>(212) 271-9102</phone>
+      <signature>/s/ Lew Breckenridge</signature>
+      <city>New York</city>
+      <stateOrCountry>NY</stateOrCountry>
+      <signatureDate>02-08-2022</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>2</otherIncludedManagersCount>
+      <tableEntryTotal>209</tableEntryTotal>
+      <tableValueTotal>18227569</tableValueTotal>
+      <isConfidentialOmitted>false</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <cik>0001463931</cik>
+            <form13FFileNumber>028-13533</form13FFileNumber>
+            <name>KKR Investment Management LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <cik>0001520692</cik>
+            <form13FFileNumber>028-14775</form13FFileNumber>
+            <name>KKR Credit Advisors (US) LLC</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

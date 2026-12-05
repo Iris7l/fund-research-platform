@@ -1,0 +1,15 @@
+{
+  "source_id": "FACTSET",
+  "source_name": "慧甚基本面、机构持仓穿透与行业拆分库 (FactSet Fundamentals & Ownership)",
+  "access_status": "CATALOGED_ONLY",
+  "access_method": "FactSet Workstation插件 / FactSet Content API / Open:FactSet Data Feed (Snowflake/SQL)",
+  "license_and_ai_constraints": "需遵守第三方底层交易所及数据供应商转授权协议；内部 AI 问数仅可在已获 Enterprise Feed 授权表上运行",
+  "coverage_scope": "FactSet Fundamentals (FF系列全球财报)、LionShares 全球机构持仓穿透（合并 13F + 全球基金季报持仓）、FactSet GeoRev 地区营收与 RBICS 细分业务收入拆分",
+  "sample_checked": "2026-12-05",
+  "sample_type": "公开字段规范样例",
+  "official_url": "https://github.com/factset/enterprise-sdk/blob/main/code/python/FactSetFundamentals/v1/docs/Metric.md",
+  "locator": "FactSet Fundamentals / Metric / definition",
+  "licensed_data_sample": false,
+  "sample_rows": 1,
+  "sample_sha256": "20c0609d3f8eb57b1886f35ed5db32f1dc2dcce39c3c7e102a1bdc00ee735279"
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "REFINITIV",
+  "source_name": "路孚特金融终端与理柏基金库 (LSEG Workspace / Lipper / Datastream)",
+  "access_status": "CATALOGED_ONLY",
+  "access_method": "LSEG Data Library for Python / Eikon API / Datastream DSWs 接口",
+  "license_and_ai_constraints": "桌面授权仅限单用户交互式研究，入库共享需升级 Enterprise Data Platform 许可；禁止将 I/B/E/S 分析师研报摘要送入外部公共大模型",
+  "coverage_scope": "Lipper 理柏全球欧洲/亚太/北美基金分类规模与费率、Worldscope 全球上市公司标准化财务历史、I/B/E/S 卖方盈利预测及并购交易库",
+  "sample_checked": "2026-12-05",
+  "sample_type": "产品目录样例",
+  "official_url": "https://www.lseg.com/en/data-catalogue/funds/lipper-fund-data/fund-reference",
+  "locator": "Key facts for Fund Reference",
+  "licensed_data_sample": false,
+  "sample_rows": 1,
+  "sample_sha256": "0dd85eca39c903d06dfb15714962f3aa7bcceb5d9069bd6710c96ccb10801347"
+}

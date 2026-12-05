@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>true</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001056288</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2021</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2021</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>FEDERATED HERMES, INC.</name>
+        <address>
+          <ns1:street1>1001 LIBERTY AVENUE</ns1:street1>
+          <ns1:city>Pittsburgh</ns1:city>
+          <ns1:stateOrCountry>PA</ns1:stateOrCountry>
+          <ns1:zipCode>15222</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-04375</form13FFileNumber>
+      <provideInfoForInstruction5>Y</provideInfoForInstruction5>
+      <additionalInformation>Federated Hermes, Inc. ("Investors") is affiliated with the institutional investment managers listed on the summary page of this Form 13F in the manner described below.  By virtue of Rule 13F-1(b) under the Securities Exchange Act of 1934, Investors is deemed to share investment discretion over all investments reported herein.  This filing does not constitute an admission that such investment discretion does in fact exist, but is made solely to comply with applicable law. The information set forth below is numbered to correspond with the names of the other parties with respect to which this schedule is filed as listed at the bottom of the cover page hereof:  1.  Federated Investment Counseling ("FIC") is an Investment Adviser to certain Federated Funds, Federated International Funds, PLC, Federated Unit Trust, and certain private investment accounts.  FIC is a wholly-owned subsidiary of Investors.  Investors exercises investment discretion over certain investments as reported by FIC.  FIC exercises investment discretion over the investments identified with the number "1" under Item 7 in the attached tables.  This filing is made on behalf of FIC with respect to all investments over which it exercises investment discretion.  2.  Federated Investment Management Company ("FIM") is the Investment Adviser to certain Federated Funds.  FIM is a wholly-owned subsidiary of Investors.  Subject to guidelines established by the Boards of Trustees or Directors of the aforementioned Funds, FIM exercises investment discretion over the investments identified with the number "2" under Item 7 in the attached tables.  This filing is made on behalf of FIM with respect to all investments over which it exercises investment discretion.  8.  Federated Advisory Services Company ("FASC") is an Investment Adviser that provides investment advice and other services to related advisers.  9.  Federated Equity Management Company of Pennsylvania ("FEMCOPA") is the Investment Adviser to certain Federated Funds.  FEMCOPA is a wholly-owned subsidiary of Investors.  Subject to guidelines established by the Boards of Trustees or Directors of the aforementioned Funds, FEMCOPA exercises investment discretion over the investments identified with the number "9" under Item 7 in the attached tables.  This filing is made on behalf of FEMCOPA with respect to all investments over which it exercises investment discretion.  21.  Federated Global Investment Management Corp. ("Global") is the Investment Adviser to certain Federated Funds and certain private investment accounts.  Global is a wholly-owned subsidiary of Investors.  Subject to guidelines established by the Board of Trustees or Directors of the aforementioned Funds, Global exercises investment discretion over the investments identified with the number "21" under Item 7 in the attached tables.  This filing is made on behalf of Global with respect to all investments over which it exercises investment discretion.  22.  Federated MDT Advisers ("MDT") is the Investment Adviser to certain Federated Funds and certain private investment accounts.  MDT is a wholly-owned subsidiary of Investors.  Subject to guidelines established by the Boards of Trustees or Directors of the aforementioned Funds, MDT exercises investment discretion over the investments identified with the number "22" under Item 7 in the attached tables.  This filing is made on behalf of MDT with respect to all investments over which it exercises investment discretion.  23.  Hermes Investment Management Limited (HIML) is the Investment Adviser to certain registered and non-registered funds and private investment accounts.  HIML is a wholly-owned subsidiary of Hermes Fund Managers Limited, which Investors indirectly owns a 60% interest.  HIML exercises investment discretion over certain investments identified with number "23."  This filing is made on behalf of HIML with respect to some investments over which it exercises investment discretion.</additionalInformation>
+    </coverPage>
+    <signatureBlock>
+      <name>Megan Dolan</name>
+      <title>Senior Investment Management Compliance Officer</title>
+      <phone>412-288-6518</phone>
+      <signature>/s/Megan Dolan</signature>
+      <city>Pittsburgh</city>
+      <stateOrCountry>PA</stateOrCountry>
+      <signatureDate>02-14-2022</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>7</otherIncludedManagersCount>
+      <tableEntryTotal>3871</tableEntryTotal>
+      <tableValueTotal>53776846</tableValueTotal>
+      <isConfidentialOmitted>true</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>01</sequenceNumber>
+          <otherManager>
+            <cik>0000819684</cik>
+            <form13FFileNumber>028-01454</form13FFileNumber>
+            <name>FEDERATED INVESTMENT COUNSELING</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>02</sequenceNumber>
+          <otherManager>
+            <cik>0001086433</cik>
+            <form13FFileNumber>028-04377</form13FFileNumber>
+            <name>FEDERATED INVESTMENT MANAGEMENT CO</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>08</sequenceNumber>
+          <otherManager>
+            <cik>0001279010</cik>
+            <form13FFileNumber>028-10899</form13FFileNumber>
+            <name>FEDERATED ADVISORY SERVICES CO</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>09</sequenceNumber>
+          <otherManager>
+            <cik>0001279012</cik>
+            <form13FFileNumber>028-10900</form13FFileNumber>
+            <name>FEDERATED EQUITY MANAGEMENT CO OF PENNSYLVANIA</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>21</sequenceNumber>
+          <otherManager>
+            <cik>0001086431</cik>
+            <form13FFileNumber>028-04379</form13FFileNumber>
+            <name>FEDERATED GLOBAL INVESTMENT MANAGEMENT CORP</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>22</sequenceNumber>
+          <otherManager>
+            <cik>0001056508</cik>
+            <form13FFileNumber>028-06902</form13FFileNumber>
+            <name>FEDERATED MDTA LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>23</sequenceNumber>
+          <otherManager>
+            <cik>0001013143</cik>
+            <form13FFileNumber>028-10437</form13FFileNumber>
+            <name>HERMES INVESTMENT MANAGEMENT LTD</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>false</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001259313</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2025</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2025</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>ARES MANAGEMENT LLC</name>
+        <address>
+          <ns1:street1>1800 AVENUE OF THE STARS</ns1:street1>
+          <ns1:street2>SUITE 1400</ns1:street2>
+          <ns1:city>LOS ANGELES</ns1:city>
+          <ns1:stateOrCountry>CA</ns1:stateOrCountry>
+          <ns1:zipCode>90067</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-12990</form13FFileNumber>
+      <crdNumber>000130074</crdNumber>
+      <secFileNumber>801-63800</secFileNumber>
+      <provideInfoForInstruction5>Y</provideInfoForInstruction5>
+      <additionalInformation>In accordance with Special Instruction 9 to Form 13F, fair market value represents the value at the close of trading on the last trading day of the calendar year or quarter, as applicable. The Reporting Manager may not have formal investment discretion with respect to all listed securities, but may be deemed to be part of a group exercising such investment discretion, including, but not limited to, any managers identified in the column captioned a(euro)oeOther Managersa(euro)?. The filing of this report shall not be deemed an admission, for purposes of Section 13(f), 13(d), 13(g), or 16(a) under the Securities Exchange Act of 1934, as amended, and the rules thereunder, or for any other purpose, that the Reporting Manager or any Other Included Manager exercises investment discretion or is a member of such a group with respect to such securities. Reference is made to reports filed under Sections 13(d), 13(g), and 16(a) for additional information with respect to such beneficial ownership and/or pecuniary interest of the Reporting Manager, any Other Included Manager and related entities. The filing of this report shall not be deemed an admission, for purposes of Section 13(f), 13(d), 13(g), or 16(a) under the Securities Exchange Act of 1934, as amended, and the rules thereunder, or for any other purpose, that the Reporting Manager or any other person (including Other Included Managers named herein) is the beneficial owner of any securities.</additionalInformation>
+    </coverPage>
+    <signatureBlock>
+      <name>Richa Gulati</name>
+      <title>Chief Compliance Officer</title>
+      <phone>646-960-3838</phone>
+      <signature>/s/ Richa Gulati</signature>
+      <city>New York</city>
+      <stateOrCountry>NY</stateOrCountry>
+      <signatureDate>02-13-2026</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>4</otherIncludedManagersCount>
+      <tableEntryTotal>35</tableEntryTotal>
+      <tableValueTotal>1750435652</tableValueTotal>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <cik>0001684171</cik>
+            <form13FFileNumber>028-18057</form13FFileNumber>
+            <crdNumber>000296665</crdNumber>
+            <name>ACOF Investment Management LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <cik>0001683967</cik>
+            <form13FFileNumber>028-18943</form13FFileNumber>
+            <crdNumber>000296726</crdNumber>
+            <name>ASSF Operating Manager IV, L.P.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>3</sequenceNumber>
+          <otherManager>
+            <cik>0001793548</cik>
+            <form13FFileNumber>028-21339</form13FFileNumber>
+            <crdNumber>000300579</crdNumber>
+            <name>ASOF Investment Management LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>4</sequenceNumber>
+          <otherManager>
+            <cik>0001684755</cik>
+            <form13FFileNumber>028-17562</form13FFileNumber>
+            <crdNumber>000168076</crdNumber>
+            <name>Ares Capital Management III LLC</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

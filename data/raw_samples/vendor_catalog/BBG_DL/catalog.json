@@ -1,0 +1,17 @@
+{
+  "source_id": "BBG_DL",
+  "source_name": "彭博数据许可与终端接口 (Bloomberg Data License / BQL)",
+  "access_status": "CATALOGED_ONLY",
+  "access_method": "Bloomberg Terminal BLPAPI / BQL 查询语言 / 企业级 SFTP Data License 批量文件",
+  "license_and_ai_constraints": "行业最严牌照边界：Bloomberg Terminal 桌面数据严禁入库共享（Non-Display / Derived Data 需专门牌照），严禁将原始彭博终端提取结果注入第三方公有大模型 API",
+  "coverage_scope": "全球上市资管公司标准化财报、另类资管行业专用 Non-GAAP 指标（Fee-Related Earnings FRE、Distributable Earnings DE、Fee-Earning AUM）、卖方一致预期与全球债券/衍生品定价",
+  "sample_checked": "2026-12-05",
+  "sample_type": "随项目提供的原始工作簿已保存样本行",
+  "workbook": "表样例5000_02.xlsx",
+  "source_table": "T_DL_FUND_MASTER",
+  "schema": "BBG_DL",
+  "source_locator": "dw_raw_table_catalog.preview_json",
+  "sample_availability": "项目已有样本；实时商业接口授权以目录状态为准",
+  "sample_rows": 3,
+  "sample_sha256": "118299877558a6481105b723ce01acbe9501d4d04c57905d025c7b205e54552c"
+}

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>false</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0000038777</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2023</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2023</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>FRANKLIN RESOURCES INC</name>
+        <address>
+          <ns1:street1>Franklin Resources Inc</ns1:street1>
+          <ns1:street2>One Franklin Parkway</ns1:street2>
+          <ns1:city>San Mateo</ns1:city>
+          <ns1:stateOrCountry>CA</ns1:stateOrCountry>
+          <ns1:zipCode>94403</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F COMBINATION REPORT</reportType>
+      <form13FFileNumber>028-00734</form13FFileNumber>
+      <otherManagersInfo>
+        <otherManager>
+          <cik>0001543160</cik>
+          <form13FFileNumber>028-18146</form13FFileNumber>
+          <crdNumber>000158672</crdNumber>
+          <secFileNumber>801-72843</secFileNumber>
+          <name>Benefit Street Partners LLC</name>
+        </otherManager>
+        <otherManager>
+          <cik>0000829108</cik>
+          <form13FFileNumber>028-02204</form13FFileNumber>
+          <crdNumber>000110783</crdNumber>
+          <secFileNumber>801-27797</secFileNumber>
+          <name>Brandywine Global Investment Management, LLC</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001499094</cik>
+          <form13FFileNumber>028-16543</form13FFileNumber>
+          <crdNumber>000151223</crdNumber>
+          <secFileNumber>801-70506</secFileNumber>
+          <name>ClearBridge Investments Ltd</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001348883</cik>
+          <form13FFileNumber>028-11611</form13FFileNumber>
+          <crdNumber>000137028</crdNumber>
+          <secFileNumber>801-64710</secFileNumber>
+          <name>Clearbridge Investments, LLC</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001621157</cik>
+          <form13FFileNumber>028-17321</form13FFileNumber>
+          <crdNumber>000147281</crdNumber>
+          <secFileNumber>801-71411</secFileNumber>
+          <name>Lexington Partners L.P.</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001094499</cik>
+          <form13FFileNumber>028-13902</form13FFileNumber>
+          <name>MARTIN CURRIE LTD</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001423442</cik>
+          <form13FFileNumber>028-12966</form13FFileNumber>
+          <crdNumber>000144594</crdNumber>
+          <secFileNumber>801-68177</secFileNumber>
+          <name>O'SHAUGHNESSY ASSET MANAGEMENT, LLC</name>
+        </otherManager>
+        <otherManager>
+          <cik>0000906304</cik>
+          <form13FFileNumber>028-03780</form13FFileNumber>
+          <crdNumber>000107689</crdNumber>
+          <secFileNumber>801-8268</secFileNumber>
+          <name>ROYCE &amp; ASSOCIATES LP</name>
+        </otherManager>
+        <otherManager>
+          <cik>0001138897</cik>
+          <form13FFileNumber>028-10245</form13FFileNumber>
+          <crdNumber>000110441</crdNumber>
+          <secFileNumber>801-8162</secFileNumber>
+          <name>Western Asset Management Company, LLC</name>
+        </otherManager>
+      </otherManagersInfo>
+      <provideInfoForInstruction5>N</provideInfoForInstruction5>
+    </coverPage>
+    <signatureBlock>
+      <name>Thomas C. Mandia</name>
+      <title>Assistant Secretary</title>
+      <phone>800-632-2350</phone>
+      <signature>/s/THOMAS C. MANDIA</signature>
+      <city>Stamford</city>
+      <stateOrCountry>CT</stateOrCountry>
+      <signatureDate>02-07-2024</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>17</otherIncludedManagersCount>
+      <tableEntryTotal>9225</tableEntryTotal>
+      <tableValueTotal>213868382122</tableValueTotal>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <cik>0000941407</cik>
+            <form13FFileNumber>028-03877</form13FFileNumber>
+            <name>FIDUCIARY TRUST CO INTERNATIONAL</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <cik>0001560808</cik>
+            <form13FFileNumber>028-15057</form13FFileNumber>
+            <name>Fiduciary Trust Co International of Pennsylvania</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>3</sequenceNumber>
+          <otherManager>
+            <cik>0001689636</cik>
+            <form13FFileNumber>028-17561</form13FFileNumber>
+            <name>FIDUCIARY TRUST Co OF CANADA</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>4</sequenceNumber>
+          <otherManager>
+            <cik>0001424480</cik>
+            <form13FFileNumber>028-13852</form13FFileNumber>
+            <crdNumber>000124062</crdNumber>
+            <secFileNumber>801-62001</secFileNumber>
+            <name>FIDUCIARY TRUST INTERNATIONAL LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>5</sequenceNumber>
+          <otherManager>
+            <cik>0000898420</cik>
+            <form13FFileNumber>028-03578</form13FFileNumber>
+            <crdNumber>000104517</crdNumber>
+            <secFileNumber>801-26292</secFileNumber>
+            <name>FRANKLIN ADVISERS INC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>6</sequenceNumber>
+          <otherManager>
+            <cik>0001027814</cik>
+            <form13FFileNumber>028-05930</form13FFileNumber>
+            <crdNumber>000111361</crdNumber>
+            <secFileNumber>801-51967</secFileNumber>
+            <name>FRANKLIN ADVISORY SERVICES LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>7</sequenceNumber>
+          <otherManager>
+            <cik>0001987159</cik>
+            <form13FFileNumber>028-23344</form13FFileNumber>
+            <crdNumber>000325732</crdNumber>
+            <secFileNumber>801-127676</secFileNumber>
+            <name>Franklin Managed Options Strategies, LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>8</sequenceNumber>
+          <otherManager>
+            <cik>0001023875</cik>
+            <form13FFileNumber>028-06154</form13FFileNumber>
+            <crdNumber>000111376</crdNumber>
+            <secFileNumber>801-53068</secFileNumber>
+            <name>FRANKLIN MUTUAL ADVISERS LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>9</sequenceNumber>
+          <otherManager>
+            <cik>0001910379</cik>
+            <form13FFileNumber>028-21841</form13FFileNumber>
+            <name>Franklin Templeton Australia Ltd</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>10</sequenceNumber>
+          <otherManager>
+            <cik>0001368427</cik>
+            <form13FFileNumber>028-12310</form13FFileNumber>
+            <crdNumber>000117384</crdNumber>
+            <secFileNumber>801-60684</secFileNumber>
+            <name>Franklin Templeton Institutional, LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>11</sequenceNumber>
+          <otherManager>
+            <cik>0001766900</cik>
+            <form13FFileNumber>028-19123</form13FFileNumber>
+            <name>Franklin Templeton International Services S.a r.l</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>12</sequenceNumber>
+          <otherManager>
+            <cik>0001200138</cik>
+            <form13FFileNumber>028-11761</form13FFileNumber>
+            <crdNumber>000111360</crdNumber>
+            <secFileNumber>801-55170</secFileNumber>
+            <name>FRANKLIN TEMPLETON INVESTMENT MANAGEMENT LTD</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>13</sequenceNumber>
+          <otherManager>
+            <cik>0001200139</cik>
+            <form13FFileNumber>028-11855</form13FFileNumber>
+            <crdNumber>000114898</crdNumber>
+            <secFileNumber>801-60477</secFileNumber>
+            <name>FRANKLIN TEMPLETON INVESTMENTS ASIA LTD</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>14</sequenceNumber>
+          <otherManager>
+            <cik>0001132702</cik>
+            <form13FFileNumber>028-06143</form13FFileNumber>
+            <crdNumber>000111364</crdNumber>
+            <secFileNumber>801-58185</secFileNumber>
+            <name>FRANKLIN TEMPLETON INVESTMENTS CORP</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>15</sequenceNumber>
+          <otherManager>
+            <cik>0001039348</cik>
+            <form13FFileNumber>028-11763</form13FFileNumber>
+            <crdNumber>000111382</crdNumber>
+            <secFileNumber>801-46997</secFileNumber>
+            <name>TEMPLETON ASSET MANAGEMENT LTD</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>16</sequenceNumber>
+          <otherManager>
+            <cik>0001014885</cik>
+            <form13FFileNumber>028-05454</form13FFileNumber>
+            <crdNumber>000111383</crdNumber>
+            <secFileNumber>801-42343</secFileNumber>
+            <name>TEMPLETON GLOBAL ADVISORS LTD</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>17</sequenceNumber>
+          <otherManager>
+            <cik>0000315282</cik>
+            <form13FFileNumber>028-01074</form13FFileNumber>
+            <crdNumber>000111370</crdNumber>
+            <secFileNumber>801-15125</secFileNumber>
+            <name>TEMPLETON INVESTMENT COUNSEL LLC</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

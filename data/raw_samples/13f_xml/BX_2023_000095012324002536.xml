@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.sec.gov/edgar/thirteenffiler">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags/>
+      <filer>
+        <credentials>
+          <cik>0001393818</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>12-31-2023</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>12-31-2023</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>Blackstone Inc.</name>
+        <address>
+          <ns1:street1>345 PARK AVENUE</ns1:street1>
+          <ns1:city>NEW YORK</ns1:city>
+          <ns1:stateOrCountry>NY</ns1:stateOrCountry>
+          <ns1:zipCode>10154</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-13114</form13FFileNumber>
+      <secFileNumber>028-13114</secFileNumber>
+      <provideInfoForInstruction5>Y</provideInfoForInstruction5>
+      <additionalInformation>The Oatly Group AB position reported in this filing reflects a holding of Ordinary Shares, which may be redeemed for American Depository Shares on a 1:1 basis. The following information corresponds to the securities indicated in the attached Information Table: (A) Blackstone Inc. and its affiliates ("Blackstone") may be deemed to ultimately have shared control over First Eagle Investment Management, LLC ("First Eagle") with Corsair Capital LLC and its affiliates ("Corsair"). Blackstone and Corsair have an information barrier in place with First Eagle. However, under Section 13(f) of the Securities Exchange Act of 1934, as amended, and the rules promulgated thereunder, each of Blackstone and Corsair may be deemed to have shared investment discretion with First Eagle over the securities managed by First Eagle. (B) Options reported in this Form 13F may include more than one series of call or put options, as applicable, with respect to such issuer. (C) The information contained in this Form 13F relating to the investment discretion by certain other reporting managers may reflect information relating to certain of their affiliates.</additionalInformation>
+    </coverPage>
+    <signatureBlock>
+      <name>Tabea Hsi</name>
+      <title>Senior Managing Director</title>
+      <phone>212-583-5000</phone>
+      <signature>/s/ Tabea Hsi</signature>
+      <city>New York</city>
+      <stateOrCountry>NY</stateOrCountry>
+      <signatureDate>02-14-2024</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>10</otherIncludedManagersCount>
+      <tableEntryTotal>173</tableEntryTotal>
+      <tableValueTotal>22246233100</tableValueTotal>
+      <isConfidentialOmitted>false</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-12332</form13FFileNumber>
+            <crdNumber>000137519</crdNumber>
+            <name>Blackstone Alternative Credit Advisors LP</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-17363</form13FFileNumber>
+            <crdNumber>000136978</crdNumber>
+            <name>Blackstone Management Partners L.L.C.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>3</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-16028</form13FFileNumber>
+            <crdNumber>000160980</crdNumber>
+            <name>Clarus Ventures, LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>4</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-19316</form13FFileNumber>
+            <crdNumber>000158784</crdNumber>
+            <name>Blackstone Alternative Solutions L.L.C.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>5</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-20287</form13FFileNumber>
+            <crdNumber>000142979</crdNumber>
+            <name>Blackstone Real Estate Advisors L.P.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>6</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-13436</form13FFileNumber>
+            <crdNumber>000154425</crdNumber>
+            <name>Harvest Fund Advisors LLC</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>7</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-20994</form13FFileNumber>
+            <crdNumber>000160157</crdNumber>
+            <name>Blackstone Tactical Opportunities Advisors L.L.C.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>8</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-20992</form13FFileNumber>
+            <crdNumber>000289751</crdNumber>
+            <name>Blackstone Infrastructure Advisors L.L.C.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>9</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-22637</form13FFileNumber>
+            <crdNumber>000107580</crdNumber>
+            <name>Blackstone Alternative Asset Management L.P.</name>
+          </otherManager>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>10</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-23081</form13FFileNumber>
+            <crdNumber>000165782</crdNumber>
+            <name>Blackstone Alternative Investment Advisors LLC</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

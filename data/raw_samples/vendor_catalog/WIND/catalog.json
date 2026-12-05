@@ -1,0 +1,17 @@
+{
+  "source_id": "WIND",
+  "source_name": "万得金融终端与量化接口 (Wind Financial Terminal / WindPy)",
+  "access_status": "PENDING_AUTH",
+  "access_method": "本地终端插件 Excel / Python WindPy 接口 (w.wsd, w.wss, w.edb) / 企业级 Wind API 落地库",
+  "license_and_ai_constraints": "严格商业授权：仅限持牌终端用户内部研究使用；未经万得书面许可，严禁将原始批量数据用于外部大模型训练或对外商业分发，调用公司内部私有部署大模型需经合规脱敏网关",
+  "coverage_scope": "中国公募基金管理人/产品全量规模与申赎净流入、国内资管行业统计、全球美股/港股上市公司财报转译指标(FA系列)及宏观EDB数据库",
+  "sample_checked": "2026-12-05",
+  "sample_type": "随项目提供的原始工作簿已保存样本行",
+  "workbook": "表样例5000_03.xlsx",
+  "source_table": "HKETFDESCRIPTION",
+  "schema": "TYDW_FILESYNC",
+  "source_locator": "dw_raw_table_catalog.preview_json",
+  "sample_availability": "项目已有样本；实时商业接口授权以目录状态为准",
+  "sample_rows": 3,
+  "sample_sha256": "ccc9c933450f085336f77efa3c3932ffbdc07824288a0314772feb4f424a8e3c"
+}
