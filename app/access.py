@@ -32,6 +32,16 @@ async def research_access(request, call_next):
         # TestClient's synthetic peer exists only in in-process tests, while actual sockets supply IPs.
         if not ((loopback(peer) and loopback(host)) or (peer=="testclient" and host=="testserver")):
             return JSONResponse({"detail":"本机模式仅允许从本机地址访问。"},403)
+    elif shared=="demo":
+        # Cloud demo: visitors use the deployed service without individual credentials.
+        allowed=(os.environ.get("RENDER_EXTERNAL_HOSTNAME") or os.environ.get("DRC_ALLOWED_HOSTS", "")).lower().strip()
+        if request.method in {"GET", "HEAD"} and request.url.path=="/api/health":
+            return await call_next(request)
+        if not allowed or host.lower() not in {h.strip() for h in allowed.split(",")} or request.url.scheme!="https":
+            return JSONResponse({"detail":"请通过配置的 HTTPS 演示网址访问。"},403)
+        request.state.research_user="云端演示访客"
+        if request.method not in {"GET","HEAD","OPTIONS"} and request.url.path=="/api/llm/config":
+            return JSONResponse({"detail":"云端演示统一使用部署方配置的模型，访客无需填写或修改密钥。"},403)
     elif shared=="internal":
         hosts={h.strip().lower() for h in os.environ.get("DRC_ALLOWED_HOSTS","").split(",") if h.strip()}
         if host.lower() not in hosts or request.url.scheme!="https":
