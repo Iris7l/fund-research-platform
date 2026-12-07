@@ -1318,7 +1318,7 @@ def _read_public_document(url):
         if remaining_seconds(1)<.1: raise CollectionRejected("本次采集超过等待预算。","TIMEOUT")
         proxy=_approved_public_proxy(urlparse(current))
         settings = {"proxy":proxy} if proxy else {}
-        with httpx.Client(timeout=max(.1,remaining_seconds(12)),follow_redirects=False,**settings) as client:
+        with httpx.Client(timeout=max(.1,remaining_seconds(30)),follow_redirects=False,**settings) as client:
             with client.stream("GET",current,headers=BROWSER_UA) as resp:
                 if resp.is_redirect:
                     current=urljoin(current,resp.headers.get("location",""));continue
@@ -1562,6 +1562,9 @@ def _collect_custom_url_impl(
             ext = "html"
 
         if not raw_bytes.strip(): raise CollectionRejected("来源返回空内容，未入库。", "NO_DATA")
+        from app.collection_support import verify_official_source
+        proof=verify_official_source(str(resp.url),instruction,raw_bytes,fmt,ctype,_fetch_public_document)
+        step_logs.append({"step":"官方来源准入","status":"SUCCESS","detail":proof})
 
         step_logs.append({
             "step": "2. 访问目标站点并识别数据载体",
@@ -2034,6 +2037,8 @@ def review_pending_custom(dataset_id, approve, reviewer=None):
                 if prev and prev["receipt"] and (prev["status"]=="APPROVED")==approve: return json.loads(prev["receipt"])
             raise ValueError("待审核版本不存在或已处理")
         data=json.loads(row[0])
+        if approve and data.get("fmt")!="SZSE_DISCLOSURE" and not any(x.get("step")=="官方来源准入" and x.get("status")=="SUCCESS" for x in data.get("step_logs",[])):
+            raise CollectionRejected("该批次采集于官方来源校验启用之前，请重新采集并核验来源后发布。","SOURCE_UNVERIFIED")
         conn.execute("CREATE TABLE IF NOT EXISTS p4_review_receipts (token TEXT PRIMARY KEY, dataset TEXT, digest TEXT, status TEXT, receipt TEXT)")
         conn.execute("INSERT OR IGNORE INTO p4_review_receipts VALUES (?,?,?,'PENDING',NULL)",(dataset_id,data["table_name"],data["new_sha"]))
         data["reviewer"]=reviewer
@@ -2236,7 +2241,7 @@ def run_collection_task(
 
 
 def run_nl_collection_agent(instruction: str, entry_url=None, source_name="") -> dict[str, Any]:
-    with model_budget(130, 18):
+    with model_budget(300, 60):
         return _discover_and_collect(instruction.strip(), entry_url, source_name)
 
 
@@ -2265,7 +2270,7 @@ def _discover_and_collect(instruction, entry_url, source_name):
         return result
 
     def visit(url,scope,depth=0):
-        if url in seen or len(seen)>=10 or remaining_seconds(2)<1:
+        if url in seen or len(seen)>=20 or remaining_seconds(2)<1:
             return None
         if not in_scope(url,scope): return None
         seen.add(url)
@@ -2369,7 +2374,7 @@ def _discover_and_collect(instruction, entry_url, source_name):
                     alternative=visit(resolved,scope,1)
                     if usable(alternative): return alternative
             if first and first.get("status")=="NEEDS_INPUT" and "ZIP" in first.get("message",""): return finish(first)
-            if first and (first.get("status")=="RESTRICTED_LOGGED" or
+            if first and (first.get("status") in ("RESTRICTED_LOGGED","SOURCE_UNVERIFIED") or
                           (first.get("status")=="NEEDS_INPUT" and documents.incomplete_resource(original) and not requested_codes and not re.search(r"[A-Z]{2}[A-Z0-9]{9}\d|[\u3400-\u9fff]{2,}(?:混合|成长|债券|精选|指数)[A-CE]?",documents.URLS.sub(" ",instruction)))):
                 return finish(first)
             if remaining_seconds(2)>1:
@@ -2391,14 +2396,14 @@ def _discover_and_collect(instruction, entry_url, source_name):
             owner=publisher_scope(instruction)
             entry=public_entry(instruction,owner)
             if entry:
-                with model_budget(55,20):
+                with model_budget(120,60):
                     result=visit(entry,owner)
                 if usable(result):return result
             links=company_search(instruction,owner) if owner else company_search(instruction)
             if owner: links=[x for x in links if in_scope(x.get("url",""),owner)]
             for url in choose_links(links,instruction):
                 if url not in {x["url"] for x in links}: continue
-                with model_budget(50,18):
+                with model_budget(120,60):
                     result=visit(url,owner or source_scope(url))
                 if usable(result):return result
         reason=next((r["message"] for r in outcomes if r.get("message")),"请提供具体产品、公开网址或研究指标。")
