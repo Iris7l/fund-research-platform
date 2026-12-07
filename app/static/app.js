@@ -2,7 +2,7 @@
 
 const APP = {
   activeView: "boards",
-  activeBoardKey: "ltc", // 'ltc' | 'global-funds' | 'cn-funds' | 'am' | 'holdings-13f' | 'custom:<board_id>'
+  activeBoardKey: "global-funds", // 'ltc' | 'global-funds' | 'cn-funds' | 'am' | 'holdings-13f' | 'custom:<board_id>'
   ltcCache: null,
   ltcSelectedInst: null,
   gfundsCache: null,
@@ -2637,7 +2637,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!cur || !confirm(`确认删除看板「${cur.title}」吗？`)) return;
     await fetchJSON(`/api/custom-boards/${encodeURIComponent(bid)}`, { method: "DELETE" });
     await ensureBoardsLoaded();
-    await switchBoard("ltc");
+    await switchBoard("global-funds");
   });
 
   // Thematic board controls
@@ -2849,7 +2849,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try{await refreshLLMStatus()}catch(err){document.getElementById("llm-engine-indicator").textContent="模型状态读取失败"}
   await ensureBoardsLoaded();
-  await switchBoard("ltc");
+  await switchBoard("global-funds");
 });
 
 async function copyQueryReport(){
