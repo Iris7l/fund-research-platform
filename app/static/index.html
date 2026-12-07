@@ -75,10 +75,10 @@
         <section class="view-section active" id="view-boards">
           <div class="board-switcher-bar">
             <div class="board-tabs">
-              <button class="board-tab-btn active" type="button" data-board="ltc">境内外中长期资金</button>
-              <button class="board-tab-btn" type="button" data-board="global-funds">全球基金市场</button>
+              <button class="board-tab-btn active" type="button" data-board="global-funds">全球基金市场</button>
               <button class="board-tab-btn" type="button" data-board="cn-funds">中国基金市场</button>
               <button class="board-tab-btn" type="button" data-board="am">全球资管机构经营</button>
+              <button class="board-tab-btn" type="button" data-board="ltc">境内外中长期资金</button>
               <button class="board-tab-btn" type="button" data-board="holdings-13f">美股机构重仓</button>
               <span class="board-divider"></span>
               <span class="ctrl-label" style="font-size:14px;">看板：</span>
@@ -91,7 +91,7 @@
           </div>
 
           <!-- 专题看板 1：境内外中长期资金 -->
-          <div class="board-pane" id="board-pane-ltc">
+          <div class="board-pane" id="board-pane-ltc" style="display:none;">
             <div class="control-strip board-controls-nowrap">
               <div class="control-group">
                 <span class="ctrl-label">机构分组</span>
@@ -147,7 +147,7 @@
           </div>
 
           <!-- 专题看板 2：全球基金市场 -->
-          <div class="board-pane" id="board-pane-global-funds" style="display:none;">
+          <div class="board-pane" id="board-pane-global-funds">
             <div class="control-strip">
               <div class="control-group">
                 <span class="ctrl-label">统计年度</span>
@@ -926,7 +926,7 @@
   </div>
 
   <script src="/static/echarts.min.js?v=5.4.3"></script>
-  <script src="/static/app.js?v=5.6"></script>
+  <script src="/static/app.js?v=5.7"></script>
   <script src="/static/platform-assistant.js" defer></script>
 </body>
 </html>
