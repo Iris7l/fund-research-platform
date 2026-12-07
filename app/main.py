@@ -17,7 +17,7 @@ from typing import Any, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from app.access import research_access
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -510,6 +510,30 @@ def api_collection_overview() -> dict:
         "observations": d["observations"],
         "revisions": d["revisions"],
     }
+
+
+@app.get("/api/collection/szse-original/{doc_id}")
+def api_szse_original(doc_id: str):
+    """Serve only the exact, hash-verified SZSE JSON archived at collection time."""
+    import hashlib
+    from pathlib import Path
+    if not re.fullmatch(r"DOC_SZSE_[0-9a-f]{24}",doc_id):
+        raise HTTPException(404,detail="原始份额资料不存在")
+    conn=get_ro_conn()
+    try:
+        row=conn.execute("SELECT local_rel_path,sha256_hash,source_url FROM p4_raw_documents WHERE doc_id=?",(doc_id,)).fetchone()
+    finally:
+        conn.close()
+    from urllib.parse import urlparse
+    if not row or urlparse(row["source_url"]).hostname!="www.szse.cn":
+        raise HTTPException(404,detail="原始份额资料不存在")
+    path=Path(BASE_DIR)/"data"/"p4_raw_docs"/(doc_id+".json")
+    if row["local_rel_path"]!="data/p4_raw_docs/"+doc_id+".json" or not path.is_file():
+        raise HTTPException(404,detail="归档原件已不存在，请重新采集")
+    content=path.read_bytes()
+    if hashlib.sha256(content).hexdigest()!=row["sha256_hash"]:
+        raise HTTPException(409,detail="归档校验失败，请重新采集")
+    return Response(content=content,media_type="application/json",headers={"Content-Disposition":"inline","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
 
 
 @app.post("/api/collection/source")
