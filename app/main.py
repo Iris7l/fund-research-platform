@@ -521,11 +521,11 @@ def api_szse_original(doc_id: str):
         raise HTTPException(404,detail="原始份额资料不存在")
     conn=get_ro_conn()
     try:
-        row=conn.execute("SELECT local_rel_path,sha256_hash,source_url FROM p4_raw_documents WHERE doc_id=?",(doc_id,)).fetchone()
+        row=conn.execute("SELECT local_rel_path,sha256_hash,official_url FROM p4_raw_documents WHERE doc_id=?",(doc_id,)).fetchone()
     finally:
         conn.close()
     from urllib.parse import urlparse
-    if not row or urlparse(row["source_url"]).hostname!="www.szse.cn":
+    if not row or urlparse(row["official_url"]).hostname!="www.szse.cn":
         raise HTTPException(404,detail="原始份额资料不存在")
     path=Path(BASE_DIR)/"data"/"p4_raw_docs"/(doc_id+".json")
     if row["local_rel_path"]!="data/p4_raw_docs/"+doc_id+".json" or not path.is_file():
