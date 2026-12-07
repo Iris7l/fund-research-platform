@@ -196,6 +196,9 @@ function renderAutoTable(rows) {
               return `<td class="num">${fmtNum(val, dec, showSign)}</td>`;
             }
             const s = String(val ?? "");
+            if (c==="shares_source" && /^DOC_SZSE_[0-9a-f]{24}$/.test(String(r.shares_doc||""))) {
+              return `<td><a href="/api/collection/szse-original/${encodeURIComponent(r.shares_doc)}" target="_blank" rel="noopener" style="color:var(--steel-accent);">查看原文</a></td>`;
+            }
             if (s.startsWith("http")) {
               return `<td><a href="${esc(s)}" target="_blank" rel="noopener" style="color:var(--steel-accent);">查看原文</a></td>`;
             }
@@ -1048,7 +1051,7 @@ function renderCNFundsAll() {
 
   const selTheme = document.getElementById("cn-agg-theme-select").value;
   const subAgg = (d.warehouse_aggs || []).filter((x) => x.theme_group === selTheme);
-  document.getElementById("cn-agg-chart-title").textContent = `内部数仓聚合：${selTheme}`;
+  document.getElementById("cn-agg-chart-title").textContent = selTheme;
   document.getElementById("cn-agg-table-heading").textContent = `${selTheme} · 统计与费率明细`;
 
   const c3 = document.getElementById("svg-cn-warehouse-agg");
@@ -1444,7 +1447,7 @@ async function runNLCollect() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ instruction: inst }),
       },
-      180000
+      360000
     );
     renderCollectionResult(res);
     await loadCollectView(true);
@@ -2859,7 +2862,7 @@ async function copyQueryReport(){
   }
 }
 function bindExplicitSearch(inputId,buttonId,action){const input=document.getElementById(inputId);const run=()=>action(input.value.trim().toLowerCase());document.getElementById(buttonId).onclick=run;input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();run()}})}
-function statusCN(s){return ({SUCCESS:"采集完成",NO_UPDATE:"暂无更新",NO_DATA:"未获取有效数据",PARTIAL_SUCCESS:"部分成功",PARTIAL_OR_FAILED:"采集失败",FAILED:"失败",ERROR:"失败",RESTRICTED_LOGGED:"访问受限",FAILED_RESTRICTED:"访问受限",NEEDS_INPUT:"需要补充信息",NEEDS_REVIEW:"待审核",CONNECTED:"已接入",PENDING_AUTH:"待授权",CATALOGED_ONLY:"仅盘点",RESTRICTED_CDN:"访问受限",APPROVED:"已通过",VERIFIED:"规则已核验",CATALOG_ONLY:"已编目",PENDING_REVIEW:"待审核",QUARANTINED:"已隔离",REJECTED:"已拒绝",PUBLISHED:"已发布",CONFIRMED_HANDLED:"已处理",OPEN_MONITORED:"待处理"})[s]||s||"";}
+function statusCN(s){return ({SUCCESS:"采集完成",NO_UPDATE:"暂无更新",NO_DATA:"未获取有效数据",PARTIAL_SUCCESS:"部分成功",PARTIAL_OR_FAILED:"采集失败",FAILED:"失败",ERROR:"失败",RESTRICTED_LOGGED:"访问受限",FAILED_RESTRICTED:"访问受限",NEEDS_INPUT:"需要补充信息",NEEDS_REVIEW:"待审核",SOURCE_UNVERIFIED:"官方来源未核实",CONNECTED:"已接入",PENDING_AUTH:"待授权",CATALOGED_ONLY:"仅盘点",RESTRICTED_CDN:"访问受限",APPROVED:"已通过",VERIFIED:"规则已核验",CATALOG_ONLY:"已编目",PENDING_REVIEW:"待审核",QUARANTINED:"已隔离",REJECTED:"已拒绝",PUBLISHED:"已发布",CONFIRMED_HANDLED:"已处理",OPEN_MONITORED:"待处理"})[s]||s||"";}
 function popup(title,body){
   const modal=document.createElement("div");modal.className="modal-mask open";
   modal.innerHTML=`<div class="modal-panel compact-popup"><div class="chart-zoom-header"><strong>${esc(title)}</strong><button class="btn-flat" data-close>关闭</button></div>${body}</div>`;
@@ -2899,10 +2902,10 @@ async function renderChartLibrary(){
 }
 async function openLibraryBoardPicker(chartId){
   try{await ensureBoardsLoaded();const chart=APP.biSavedCharts.find(c=>c.id===chartId);if(!chart)throw Error("图表不存在");
-    const boards=APP.customBoards.filter(b=>!b.board_id.startsWith("addon-"));
-    const opts=boards.map(b=>`<option value="${esc(b.board_id)}">${esc(b.title)}${b.charts.some(c=>c.chart_id===chartId)?"（已加入）":""}</option>`).join("");
-    const m=popup("加入看板",`<p>${esc(chart.title)}</p><div class="control-group"><select class="ctrl-select" data-target>${opts}<option value="__NEW__">+ 新建看板</option></select><button class="btn-flat btn-navy" type="button" data-confirm>确认加入</button></div><div data-msg role="status"></div>`);
-    const button=m.querySelector('[data-confirm]');button.onclick=async()=>{button.disabled=true;const msg=m.querySelector('[data-msg]');try{const target=m.querySelector('[data-target]').value;await ensureBoardsLoaded();if(target==="__NEW__"){const name=prompt("请输入新看板名称：","自选研究看板");if(!name)return;await fetchJSON('/api/custom-boards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:name,charts:[{chart_id:chartId,width:1}]})});}else{const b=APP.customBoards.find(x=>x.board_id===target);if(!b)throw Error("看板不存在");const charts=b.charts.map(c=>({chart_id:c.chart_id,width:c.width||1}));if(charts.some(c=>c.chart_id===chartId)){msg.textContent="该图表已在此看板中，无需重复添加。";return}charts.push({chart_id:chartId,width:1});await fetchJSON(`/api/custom-boards/${encodeURIComponent(target)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({charts})});}await ensureBoardsLoaded();msg.textContent="已加入看板。";}catch(e){msg.textContent=e.message}finally{button.disabled=false}};
+    const boards=APP.customBoards.filter(b=>!b.board_id.startsWith("addon-")&&!b.charts.some(c=>c.chart_id===chartId));
+    const opts=boards.map(b=>`<option value="${esc(b.board_id)}">${esc(b.title)}</option>`).join("");
+    const m=popup("加入看板",`<div class="control-group"><select class="ctrl-select" data-target>${opts}<option value="__NEW__">+ 新建看板</option></select><button class="btn-flat btn-navy" type="button" data-confirm>确认加入</button></div><div data-msg role="status" hidden></div>`);
+    const button=m.querySelector('[data-confirm]');button.onclick=async()=>{button.disabled=true;const msg=m.querySelector('[data-msg]');try{const target=m.querySelector('[data-target]').value;await ensureBoardsLoaded();if(target==="__NEW__"){const name=prompt("请输入新看板名称：","自选研究看板");if(!name)return;await fetchJSON('/api/custom-boards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:name,charts:[{chart_id:chartId,width:1}]})});}else{const b=APP.customBoards.find(x=>x.board_id===target);if(!b)throw Error("看板不存在");const charts=b.charts.map(c=>({chart_id:c.chart_id,width:c.width||1}));if(charts.some(c=>c.chart_id===chartId)){m.remove();return}charts.push({chart_id:chartId,width:1});await fetchJSON(`/api/custom-boards/${encodeURIComponent(target)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({charts})});}await ensureBoardsLoaded();m.remove();}catch(e){msg.hidden=false;msg.textContent=e.message}finally{button.disabled=false}};
   }catch(e){alert(e.message)}
 }
 window.removeLibraryChart=async id=>{await deleteSavedChartById(id);renderChartLibrary()};
